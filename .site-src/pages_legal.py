@@ -10,10 +10,11 @@ from lib import page, hero, clean, BRAND, DOMAIN
 
 # ---- FILL THESE IN -------------------------------------------------------------
 LEGAL = {
-    "company":  "[Registered business name]",          # legal entity that owns VelVora Intimates
-    "address":  "[Business postal address]",
+    "company":  "ECORZO LLC",          # legal entity that owns VelVora Intimates
+    "address":  "224 W 35th St STE 500, New York, NY 10001, United States",
+    "phone":    "+1 646 427 6802",
     "email":    "[contact email address]",              # inbox you actually read
-    "country":  "[Country]",                            # governing law / courts for the Terms
+    "country":  "the State of New York, United States",                            # governing law / courts for the Terms
     "eu_rep":   "",                                     # optional: EU/UK representative (Art. 27), if appointed
 }
 UPDATED = "1 December 2026"
@@ -23,7 +24,7 @@ def _contact():
     L = LEGAL
     rep = f'<li><b>EU/UK representative:</b> {L["eu_rep"]}</li>' if L["eu_rep"] else ''
     return (f'<ul><li><b>Controller:</b> {L["company"]}, trading as {BRAND}</li>'
-            f'<li><b>Address:</b> {L["address"]}</li><li><b>Email:</b> {L["email"]}</li>{rep}</ul>')
+            f'<li><b>Address:</b> {L["address"]}</li><li><b>Phone:</b> <a href="tel:{L['phone'].replace(' ','')}">{L["phone"]}</a></li><li><b>Email:</b> {L["email"]}</li>{rep}</ul>')
 
 def _upd():
     return f'<p class="vv-legal-upd"><b>Last updated:</b> {UPDATED}</p>'
@@ -98,7 +99,7 @@ def build_privacy():
 <p>We may update this policy when the site or the law changes. The "Last updated" date at the top shows the latest version. If a change is significant, we will show a notice on the site.</p>
 
 <h2>12. Contact us</h2>
-<p>Questions about this policy or your data? Email {LEGAL["email"]} or write to {LEGAL["company"]}, {LEGAL["address"]}.</p>
+<p>Questions about this policy or your data? Email {LEGAL["email"]} call {LEGAL["phone"]}, or write to {LEGAL["company"]}, {LEGAL["address"]}.</p>
 <p>See also our <a href="{{P}}terms-and-conditions.html">Terms &amp; Conditions</a> and <a href="{{P}}cookie-policy.html">Cookie Policy</a>.</p>
 </div>'''
     desc = f"Privacy Policy for brabustcalculator.com by {BRAND}: what data we collect (almost none), how the calculator keeps your measurements private, and your GDPR rights."
@@ -153,7 +154,7 @@ def build_terms():
 <p>These Terms are governed by the laws of {LEGAL["country"]}, and the courts of {LEGAL["country"]} have jurisdiction. If you are a consumer living in the EU or UK, you also keep the protection of the mandatory laws of your country and may bring a claim in your local courts.</p>
 
 <h2>13. Contact</h2>
-<p>Questions about these Terms? Email {LEGAL["email"]} or write to {LEGAL["company"]}, {LEGAL["address"]}.</p>
+<p>Questions about these Terms? Email {LEGAL["email"]} call {LEGAL["phone"]}, or write to {LEGAL["company"]}, {LEGAL["address"]}.</p>
 </div>'''
     desc = f"Terms & Conditions for using brabustcalculator.com by {BRAND}: free bra size tools, results as a guide only, acceptable use, intellectual property and liability."
     page("terms-and-conditions.html", f"Terms & Conditions | {BRAND}", desc, body, None,
