@@ -46,9 +46,28 @@ def footer(pre):
     cols=''.join(f'<div><h3>{h}</h3><ul>'+''.join(f'<li><a href="{pre}{u}">{t}</a></li>' for u,t in L)+'</ul></div>' for h,L in FOOTCOLS)
     return f'<footer class="vv-foot"><div class="vv-foot-in">{cols}</div><p>&copy; 2027 {BRAND} &middot; brabustcalculator.com. Results are a starting point; sizes vary between brands.</p></footer>'
 
-def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="website"):
+# AI-generated product photos (Canva), stored as assets/img/<key>.webp (1600w) and <key>-800.webp
+IMG = {
+ "home": "Seamless nude T-shirt bra and burgundy lace balconette bra with a measuring tape, flat-lay for the bra size calculator",
+ "how-to-measure-bra-size": "Soft measuring tape next to a burgundy lace bra and notebook for measuring bra size at home",
+ "what-is-sister-size": "Two rose pink underwire bras side by side showing bra sister sizes with different band sizes",
+ "bust-size-vs-band-size": "Burgundy bra on a dress form mannequin showing where bust size and band size are measured",
+ "why-does-my-bra-band-ride-up": "Back of a nude bra band with hook-and-eye closure and adjustable straps, bra band riding up fix",
+ "signs-you-wear-wrong-bra-size": "Row of bras in burgundy, rose and nude shades with a measuring tape, signs of the wrong bra size",
+ "bra-types-every-girl-should-know-2027": "Different bra types on gold hangers: T-shirt bra, balconette, plunge, sports bra, bralette and strapless bra",
+}
+def img_tag(key, pre, cls="", eager=False, sizes="(max-width: 980px) 100vw, 960px"):
+    a = e(IMG[key])
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    c = f' class="{cls}"' if cls else ''
+    return (f'<img{c} src="{pre}assets/img/{key}-800.webp" srcset="{pre}assets/img/{key}-800.webp 800w, {pre}assets/img/{key}.webp 1600w" '
+            f'sizes="{sizes}" width="1600" height="900" alt="{a}" {load} decoding="async">')
+
+def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="website", image="home"):
     pre = '../'*path.count('/')
     url = clean(path)
+    og_img = f'{DOMAIN}/assets/img/{image}.webp'
+
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schema)
     doc = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -56,7 +75,8 @@ def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="we
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{og_type}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="{BRAND}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{og_img}"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="{e(IMG[image])}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og_img}">
 <link rel="icon" type="image/png" href="{pre}favicon.png"><link rel="apple-touch-icon" href="{pre}favicon.png">
 <link rel="stylesheet" href="{pre}assets/site.css">{ld}</head>
 <body>{nav(pre,cur)}
@@ -75,7 +95,10 @@ def faq_schema(faqs):
     strip = lambda t: re.sub('<[^>]+>','',t)
     return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":strip(q),"acceptedAnswer":{"@type":"Answer","text":strip(a)}} for q,a in faqs]}
 def article_schema(path,title,desc):
-    return {"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,"mainEntityOfPage":clean(path),"author":{"@type":"Organization","name":BRAND},"publisher":{"@type":"Organization","name":BRAND},"datePublished":"2026-12-01","dateModified":"2026-12-01"}
+    d={"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,"mainEntityOfPage":clean(path),"author":{"@type":"Organization","name":BRAND},"publisher":{"@type":"Organization","name":BRAND},"datePublished":"2026-12-01","dateModified":"2026-12-01"}
+    k=path.split('/')[-1][:-5]
+    if k in IMG: d["image"]=f"{DOMAIN}/assets/img/{k}.webp"
+    return d
 def app_schema(path,name,desc):
     return {"@context":"https://schema.org","@type":"WebApplication","name":name,"url":clean(path),"description":desc,"applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 def crumbs(items):

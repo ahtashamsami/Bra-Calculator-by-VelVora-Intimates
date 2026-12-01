@@ -7,10 +7,10 @@ POSTS = []  # (slug, title, desc, minutes, art_ids)
 def post(slug, title, desc, mins, lede, inner, faqs, art=("t-shirt","balconette","plunge")):
     path=f"blog/{slug}.html"
     figs=''.join(bra_svg(t,t["fill"],t["dark"]) for t in TYPES if t["id"] in art)
-    body = hero(f'<a href="{{P}}blog/index.html" style="text-decoration:none">Blog</a> &middot; Fit guide', title, lede, f'<p class="meta">By {BRAND} &middot; {mins} min read</p>') + f'<article class="prose">{inner}<div class="cta"><div><h2>Find your size in one minute</h2><p>Enter your underbust and bust measurements for US, UK, EU, AU and India sizes.</p></div><a class="btn" href="{{P}}index.html">Use the calculator</a></div></article>' + (faq_html(faqs) if faqs else '') + related([("index.html","Bra size calculator"),("bra-size-chart.html","Bra size chart"),("sister-size-calculator.html","Sister size calculator"),("bra-size-converter.html","Bra size converter")])
+    body = hero(f'<a href="{{P}}blog/index.html" style="text-decoration:none">Blog</a> &middot; Fit guide', title, lede, f'<p class="meta">By {BRAND} &middot; {mins} min read</p>') + f'<figure class="post-img">{img_tag(slug,"{P}",eager=True)}</figure><article class="prose">{inner}<div class="cta"><div><h2>Find your size in one minute</h2><p>Enter your underbust and bust measurements for US, UK, EU, AU and India sizes.</p></div><a class="btn" href="{{P}}index.html">Use the calculator</a></div></article>' + (faq_html(faqs) if faqs else '') + related([("index.html","Bra size calculator"),("bra-size-chart.html","Bra size chart"),("sister-size-calculator.html","Sister size calculator"),("bra-size-converter.html","Bra size converter")])
     sch=[article_schema(path,title,desc),crumbs([("Home","index.html"),("Blog","blog/index.html"),(title,path)])]
     if faqs: sch.append(faq_schema(faqs))
-    page(path, title+" | VelVora Intimates", desc, body, "blog", sch, 0.7, "article")
+    page(path, title+" | VelVora Intimates", desc, body, "blog", sch, 0.7, "article", slug)
     POSTS.append((slug,title,desc,mins,art))
 
 def build_blog():
@@ -73,9 +73,8 @@ def build_blog():
     build_types_post()
     cards=''
     for slug_,title,desc,mins,art in reversed(POSTS):
-        figs=''.join(bra_svg(t,t["fill"],t["dark"]) for t in TYPES if t["id"] in art)
-        cards+=f'<a class="card" href="{{P}}blog/{slug_}.html"><div class="art">{figs}</div><div class="body"><p class="kicker" style="margin:0">{mins} min read</p><h2>{title}</h2><p>{desc}</p><span class="more">Read more &rarr;</span></div></a>'
-    body = hero(BRAND,"The VelVora Blog","Bra fit advice, measuring guides and style tips to help you feel comfortable and confident every day.") + f'<div class="wrap"><div class="cards">{cards}</div></div>'
+        cards+=f'<a class="card" href="{{P}}blog/{slug_}.html"><div class="photo">{img_tag(slug_,"{P}",sizes="(max-width: 700px) 100vw, 400px")}</div><div class="body"><p class="kicker" style="margin:0">{mins} min read</p><h2>{title}</h2><p>{desc}</p><span class="more">Read more &rarr;</span></div></a>'
+    body = hero(BRAND,"The VelVora Blog","Bra fit advice, measuring guides and style tips to help you feel comfortable and confident every day.") + f'<figure class="post-img">{img_tag("home","{P}",eager=True)}</figure>' + f'<div class="wrap"><div class="cards">{cards}</div></div>'
     page("blog/index.html","Bra Fit & Sizing Blog | VelVora Intimates","Bra fit advice, how to measure bra size, sister sizes, bra types and style tips from VelVora Intimates.",body,"blog",[],0.6)
 
 def build_types_post():
@@ -93,12 +92,12 @@ def build_types_post():
           ("How often should I replace my bras?","Most everyday bras last around 6 to 12 months of regular wear. Replace one when the band rides up even on the tightest hook, or the underwire pokes out."),
           ("Wired or wire-free: which is better?","Neither is better for everyone. Underwire gives more lift and shape, especially for fuller busts. Wire-free bras are softer. Many people keep both."),
           ("What colour bra is invisible under a white top?","A bra close to your own skin tone, not white. White contrasts with your skin and shows through light fabric.")]
-    body = hero('<a href="{P}blog/index.html" style="text-decoration:none">Blog</a> &middot; Style guide', title, f"The right bra changes how your clothes look and how you feel all day. Here are the {len(TYPES)} bra styles every wardrobe should know, what each one does, and exactly what to wear it with.", f'<p class="meta">By {BRAND} &middot; 8 min read</p><ul class="toc" aria-label="Bra types in this guide">{toc}</ul>') + f'''
+    body = hero('<a href="{P}blog/index.html" style="text-decoration:none">Blog</a> &middot; Style guide', title, f"The right bra changes how your clothes look and how you feel all day. Here are the {len(TYPES)} bra styles every wardrobe should know, what each one does, and exactly what to wear it with.", f'<p class="meta">By {BRAND} &middot; 8 min read</p><ul class="toc" aria-label="Bra types in this guide">{toc}</ul>') + f'<figure class="post-img">{img_tag(slug,"{P}",eager=True)}</figure>' + f'''
 <article class="article"><p>Most of us reach for the same one or two bras every day, then wonder why a new dress never sits quite right. Different necklines, fabrics and activities need different bra styles. Learn the main types below and you will always know which one to pick.</p>
 <p>Before you shop, make sure you know your correct size. Use our <a href="{{P}}index.html">free bra size calculator</a> to find yours in under a minute.</p>
 {''.join(secs)}
 <div class="section"><h2>Quick guide: which bra for which outfit?</h2><div class="tbl"><table><thead><tr><th>If you are wearing</th><th>Choose</th></tr></thead><tbody>{table}</tbody></table></div></div>
 <div class="cta"><div><h2>Not sure about your size?</h2><p>Two measurements, one minute. Find your perfect fit with our bra calculator.</p></div><a class="btn" href="{{P}}index.html">Find my size</a></div></article>{faq_html(faqs)}'''
     path=f"blog/{slug}.html"
-    page(path,title+" | VelVora Intimates",desc,body,"blog",[article_schema(path,title,desc),faq_schema(faqs)],0.7,"article")
+    page(path,title+" | VelVora Intimates",desc,body,"blog",[article_schema(path,title,desc),faq_schema(faqs)],0.7,"article",slug)
     POSTS.append((slug,title,desc,8,("balconette","plunge","sports")))

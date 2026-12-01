@@ -22,7 +22,7 @@ def build_home():
 </div></section>
 {faq_html(faqs)}
 {related([("bra-size-chart.html","Bra size chart"),("bra-size-converter.html","Bra size converter"),("sister-size-calculator.html","Sister size calculator"),("sizes/index.html","Bra size by measurements"),("blog/how-to-measure-bra-size.html","How to measure bra size")])}
-<div class="vv-calc"><aside class="vv-blog-teaser"><div><p>From the blog</p><h2>Bra Types Every Girl Should Know In 2027</h2><span>14 bra styles, what each is best for and what to wear it with.</span></div><a href="{{P}}blog/bra-types-every-girl-should-know-2027.html">Read the guide &rarr;</a></aside></div></main>'''
+<div class="vv-calc"><aside class="vv-blog-teaser">{img_tag("bra-types-every-girl-should-know-2027","{P}",cls="teaser-img",sizes="(max-width: 700px) 100vw, 320px")}<div><p>From the blog</p><h2>Bra Types Every Girl Should Know In 2027</h2><span>14 bra styles, what each is best for and what to wear it with.</span></div><a href="{{P}}blog/bra-types-every-girl-should-know-2027.html">Read the guide &rarr;</a></aside></div></main>'''
     desc = "Free bra size calculator: find your bra and bust size in inches or cm. Get US, UK, EU, Australian and Indian sizes plus sister sizes in one minute."
     page("index.html","Bra Size Calculator: Find Your Bra & Bust Size (US, UK, EU, AU, India) | VelVora Intimates",desc,body,"calc",
          [app_schema("index.html","Bra Size Calculator",desc),faq_schema(faqs),{"@context":"https://schema.org","@type":"Organization","name":BRAND,"url":DOMAIN+"/","logo":DOMAIN+"/favicon.png"}],1.0)

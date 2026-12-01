@@ -216,3 +216,10 @@ footer:not(.vv-foot){display:none}
 .grid2>.prose{margin:0;max-width:none;width:100%}
 .vv-links a{flex:none}.vv-foot{text-align:left}.vv-foot-in{text-align:left}
 .vv-table th,.vv-table td{text-align:center}
+
+/* AI product photos */
+.post-img{max-width:960px;margin:8px auto 8px;padding:0 20px}
+.post-img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px;background:var(--blush);box-shadow:0 10px 30px rgba(122,32,72,.10)}
+.card .photo{background:var(--blush);aspect-ratio:16/9;overflow:hidden}
+.card .photo img{display:block;width:100%;height:100%;object-fit:cover}
+.vv-blog-teaser .teaser-img{width:200px;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
