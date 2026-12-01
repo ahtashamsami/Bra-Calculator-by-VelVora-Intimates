@@ -13,7 +13,7 @@ LEGAL = {
     "company":  "ECORZO LLC",          # legal entity that owns VelVora Intimates
     "address":  "224 W 35th St STE 500, New York, NY 10001, United States",
     "phone":    "+1 646 427 6802",
-    "email":    "[contact email address]",              # inbox you actually read
+    "email":    '<a href="mailto:Director@ecorzo.net">Director@ecorzo.net</a>',              # inbox you actually read
     "country":  "the State of New York, United States",                            # governing law / courts for the Terms
     "eu_rep":   "",                                     # optional: EU/UK representative (Art. 27), if appointed
 }
