@@ -42,9 +42,11 @@ FOOTCOLS = [
  ("Guides",[("sports-bra-size-calculator.html","Sports Bra Size"),("nursing-bra-size-calculator.html","Nursing Bra Size"),("first-bra-size-calculator.html","First Bra Size for Teens"),("plus-size-bra-size-calculator.html","Plus Size Bra Size"),("bra-size-without-measuring-tape.html","Measure Without a Tape")]),
  ("Blog",[("blog/how-to-measure-bra-size.html","How to Measure Bra Size"),("blog/what-is-sister-size.html","What Is a Sister Size?"),("blog/bust-size-vs-band-size.html","Bust vs Band Size"),("blog/why-does-my-bra-band-ride-up.html","Why Your Band Rides Up"),("blog/signs-you-wear-wrong-bra-size.html","Signs of the Wrong Size"),("blog/bra-types-every-girl-should-know-2027.html","Bra Types Guide 2027")]),
 ]
+LEGAL_LINKS=[("privacy-policy.html","Privacy Policy"),("terms-and-conditions.html","Terms &amp; Conditions"),("cookie-policy.html","Cookie Policy"),("privacy-policy.html#gdpr-rights","GDPR Rights")]
 def footer(pre):
     cols=''.join(f'<div><h3>{h}</h3><ul>'+''.join(f'<li><a href="{pre}{u}">{t}</a></li>' for u,t in L)+'</ul></div>' for h,L in FOOTCOLS)
-    return f'<footer class="vv-foot"><div class="vv-foot-in">{cols}</div><p>&copy; 2027 {BRAND} &middot; brabustcalculator.com. Results are a starting point; sizes vary between brands.</p></footer>'
+    legal=''.join(f'<a href="{pre}{u}">{t}</a>' for u,t in LEGAL_LINKS)+'<button type="button" class="vv-linkbtn" data-vv-cookie-settings>Cookie settings</button>'
+    return f'<footer class="vv-foot"><div class="vv-foot-in">{cols}</div><nav class="vv-legal-links" aria-label="Legal">{legal}</nav><p>&copy; 2027 {BRAND} &middot; brabustcalculator.com. Results are a starting point; sizes vary between brands.</p></footer>'
 
 # AI-generated product photos (Canva), stored as assets/img/<key>.webp (1600w) and <key>-800.webp
 IMG = {
@@ -154,6 +156,7 @@ def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="we
 {body.replace("{P}",pre)}
 {footer(pre)}
 <script src="{pre}assets/calc.js" defer></script>
+<script src="{pre}assets/consent.js" defer></script>
 </body></html>'''
     doc = cleanlinks(doc)
     full = os.path.join(OUT, path); os.makedirs(os.path.dirname(full), exist_ok=True)

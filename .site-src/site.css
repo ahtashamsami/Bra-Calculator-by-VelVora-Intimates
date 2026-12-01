@@ -234,3 +234,23 @@ footer:not(.vv-foot){display:none}
 .vv-404{text-align:center;padding:64px 0}
 .vv-qa{background:#fff6f8;border-left:4px solid var(--wine);border-radius:12px;padding:14px 18px;margin:18px 0}
 .vv-qa p{margin:0}
+
+/* legal pages, footer legal row, cookie banner */
+.vv-legal-upd{color:var(--muted);font-size:15px}
+.vv-legal code{background:var(--blush);padding:1px 5px;border-radius:4px;font-size:.9em}
+.vv-linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--wine);text-decoration:underline;cursor:pointer}
+.vv-legal-links{max-width:1180px;margin:26px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px}
+.vv-legal-links a,.vv-legal-links .vv-linkbtn{color:#e9dce2;font-size:14px;text-decoration:none}
+.vv-legal-links a:hover,.vv-legal-links .vv-linkbtn:hover{color:#fff;text-decoration:underline}
+.vv-cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:1000;display:flex;justify-content:center;pointer-events:none}
+.vv-cookie[hidden]{display:none}
+.vv-cookie-in{pointer-events:auto;max-width:880px;width:100%;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 34px rgba(43,29,36,.22);padding:16px 18px;display:flex;gap:16px;align-items:center}
+.vv-cookie-in p{margin:0;font-size:14.5px;line-height:1.55}
+.vv-cookie-in p b{display:block;color:var(--wine);margin-bottom:2px}
+.vv-cookie-in a{color:var(--wine)}
+.vv-cookie-btns{display:flex;gap:10px;flex-shrink:0}
+.vv-cbtn{min-width:104px;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--wine);background:var(--wine);color:#fff;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+.vv-cbtn:hover{background:var(--wine-d);border-color:var(--wine-d)}
+.vv-cbtn:focus-visible,.vv-linkbtn:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+@media(max-width:640px){.vv-cookie-in{flex-direction:column;align-items:stretch}.vv-cookie-btns .vv-cbtn{flex:1}}
+@media print{.vv-cookie{display:none}}

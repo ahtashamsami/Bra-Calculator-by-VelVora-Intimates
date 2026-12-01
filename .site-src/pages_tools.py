@@ -100,7 +100,7 @@ def build_about():
 <h2>Limits of any calculator</h2>
 <p>A calculator gives a reliable starting size, but brands, fabrics and cup shapes vary. Always check the fit: the band level and snug on the loosest hook, cups smooth with no gaps or spilling, and the centre flat against your chest. If something is off, our <a href="{P}blog/signs-you-wear-wrong-bra-size.html">fit guide</a> tells you which size to try next.</p>
 <h2>Privacy</h2>
-<p>Your measurements are calculated in your browser and are not sent to us or stored anywhere.</p>
+<p>Your measurements are calculated in your browser and are not sent to us or stored anywhere. Read our <a href="{P}privacy-policy.html">Privacy Policy</a>, <a href="{P}cookie-policy.html">Cookie Policy</a> and <a href="{P}terms-and-conditions.html">Terms &amp; Conditions</a>.</p>
 </div>'''
     desc = "About VelVora Intimates and how our free bra size calculator works: the exact band, cup, sister size and international conversion rules we use."
     page("about.html", "About Us & Our Bra Sizing Method | VelVora Intimates", desc, body, None,
