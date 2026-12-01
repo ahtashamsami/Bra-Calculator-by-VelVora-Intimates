@@ -56,8 +56,43 @@ IMG = {
  "signs-you-wear-wrong-bra-size": "Row of bras in burgundy, rose and nude shades with a measuring tape, signs of the wrong bra size",
  "bra-types-every-girl-should-know-2027": "Different bra types on gold hangers: T-shirt bra, balconette, plunge, sports bra, bralette and strapless bra",
 }
+
+IMG.update({
+ "in-measure-underbust": "Measuring tape wrapped snugly around the underbust of a dress form to measure bra band size",
+ "in-bust-measure": "Measuring tape around the fullest part of the bust on a dress form wearing a nude bra",
+ "in-sister-stack": "Three bras of the same style in burgundy, rose and nude showing different band sizes",
+ "in-level-band": "Side view of a rose pink bra on a mannequin with the band sitting level all the way round",
+ "in-strap-adjust": "Close-up of a burgundy bra strap and gold slider being adjusted for a better fit",
+ "bra-size-chart": "Folded bras in burgundy, rose, blush and nude organised in a drawer, bra size chart",
+ "bra-size-converter": "Bras on a world map fabric with a measuring tape, convert bra sizes between US, UK, EU and AU",
+ "sister-size-calculator": "Two burgundy lace bras of the same style in a smaller and larger band, bra sister sizes",
+ "bra-size-calculator-uk": "Rose pink balconette bra with a china teacup and red rose, UK bra size calculator",
+ "bra-size-calculator-india": "Burgundy T-shirt bra on a magenta silk dupatta with marigold flowers, India bra size calculator",
+ "bra-size-calculator-australia": "Blush lace bra and nude T-shirt bra with eucalyptus leaves and shells, Australia bra size calculator",
+ "bra-size-calculator-pakistan": "Nude bra with an embroidered chiffon dupatta, glass bangles and jasmine, Pakistan bra size calculator",
+ "first-bra-size-calculator": "Soft wire-free cotton first bras in pink, lilac and white for teens",
+ "plus-size-bra-size-calculator": "Supportive full-figure plus size bra in burgundy with wide straps on a dress form",
+ "bra-size-without-measuring-tape": "Bra with a string and wooden ruler to measure bra size without a measuring tape",
+ "sports-bra-size-calculator": "Low, medium and high impact sports bras with running shoes and a water bottle",
+ "nursing-bra-size-calculator": "Soft ivory cotton nursing bra with a drop-down cup clip on a knitted blanket",
+})
+TYPE_ALT = {}
+def type_img(tid, name, pre):
+    a = e(f"{name} in a product photo, {TYPE_ALT.get(tid,'bra style guide')}")
+    return (f'<img src="{pre}assets/img/type-{tid}-600.webp" srcset="{pre}assets/img/type-{tid}-600.webp 600w, {pre}assets/img/type-{tid}.webp 1200w" '
+            f'sizes="(max-width: 700px) 100vw, 360px" width="1200" height="900" alt="{a}" loading="lazy" decoding="async">')
+def inline_img(key, pre, caption):
+    return f'<figure class="in-img">{img_tag(key, pre, sizes="(max-width: 820px) 100vw, 780px")}<figcaption>{caption}</figcaption></figure>'
+
+IMG_FILE = {"nursing-bra-size-calculator": "type-nursing"}
 def img_tag(key, pre, cls="", eager=False, sizes="(max-width: 980px) 100vw, 960px"):
     a = e(IMG[key])
+    f = IMG_FILE.get(key)
+    if f:
+        load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+        c = f' class="{cls}"' if cls else ''
+        return (f'<img{c} src="{pre}assets/img/{f}-600.webp" srcset="{pre}assets/img/{f}-600.webp 600w, {pre}assets/img/{f}.webp 1200w" '
+                f'sizes="{sizes}" width="1200" height="900" alt="{a}" {load} decoding="async">')
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     c = f' class="{cls}"' if cls else ''
     return (f'<img{c} src="{pre}assets/img/{key}-800.webp" srcset="{pre}assets/img/{key}-800.webp 800w, {pre}assets/img/{key}.webp 1600w" '
@@ -66,7 +101,12 @@ def img_tag(key, pre, cls="", eager=False, sizes="(max-width: 980px) 100vw, 960p
 def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="website", image="home"):
     pre = '../'*path.count('/')
     url = clean(path)
-    og_img = f'{DOMAIN}/assets/img/{image}.webp'
+    stem = path.split('/')[-1][:-5] if path.endswith('.html') else ''
+    if image=='home' and stem in IMG: image = stem
+    og_img = f'{DOMAIN}/assets/img/{IMG_FILE.get(image,image)}.webp'
+    if '<!--/hero-->' in body:
+        fig = f'<figure class="post-img">{img_tag(stem,"{P}",eager=True)}</figure>' if (stem in IMG and 'class="post-img"' not in body and stem!='index') else ''
+        body = body.replace('<!--/hero-->', fig, 1)
 
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schema)
     doc = f'''<!DOCTYPE html>
@@ -75,7 +115,7 @@ def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="we
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{og_type}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="{BRAND}">
-<meta property="og:image" content="{og_img}"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="{e(IMG[image])}">
+<meta property="og:image" content="{og_img}"><meta property="og:image:width" content="{1200 if image in IMG_FILE else 1600}"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="{e(IMG[image])}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og_img}">
 <link rel="icon" type="image/png" href="{pre}favicon.png"><link rel="apple-touch-icon" href="{pre}favicon.png">
 <link rel="stylesheet" href="{pre}assets/site.css">{ld}</head>
@@ -97,7 +137,7 @@ def faq_schema(faqs):
 def article_schema(path,title,desc):
     d={"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,"mainEntityOfPage":clean(path),"author":{"@type":"Organization","name":BRAND},"publisher":{"@type":"Organization","name":BRAND},"datePublished":"2026-12-01","dateModified":"2026-12-01"}
     k=path.split('/')[-1][:-5]
-    if k in IMG: d["image"]=f"{DOMAIN}/assets/img/{k}.webp"
+    if k in IMG: d["image"]=f"{DOMAIN}/assets/img/{IMG_FILE.get(k,k)}.webp"
     return d
 def app_schema(path,name,desc):
     return {"@context":"https://schema.org","@type":"WebApplication","name":name,"url":clean(path),"description":desc,"applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
@@ -123,7 +163,7 @@ def picker_html(kind, title, sub):
 <div class="vv-out" aria-live="polite"></div></div>'''
 
 def hero(kicker, h1, lede, extra=''):
-    return f'<div class="hero"><div class="wrap"><p class="kicker">{kicker}</p><h1>{h1}</h1><p class="lede">{lede}</p>{extra}</div></div>'
+    return f'<div class="hero"><div class="wrap"><p class="kicker">{kicker}</p><h1>{h1}</h1><p class="lede">{lede}</p>{extra}</div></div><!--/hero-->'
 
 def related(pre_links):
     return '<aside class="vv-related"><h2>Related tools and guides</h2><div>' + ''.join(f'<a href="{{P}}{u}">{t} &rarr;</a>' for u,t in pre_links) + '</div></aside>'
