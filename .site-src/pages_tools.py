@@ -25,7 +25,7 @@ def build_home():
 <div class="vv-calc"><aside class="vv-blog-teaser">{img_tag("bra-types-every-girl-should-know-2027","{P}",cls="teaser-img",sizes="(max-width: 700px) 100vw, 320px")}<div><p>From the blog</p><h2>Bra Types Every Girl Should Know In 2027</h2><span>14 bra styles, what each is best for and what to wear it with.</span></div><a href="{{P}}blog/bra-types-every-girl-should-know-2027.html">Read the guide &rarr;</a></aside></div></main>'''
     desc = "Free bra size calculator: find your bra and bust size in inches or cm. Get US, UK, EU, Australian and Indian sizes plus sister sizes in one minute."
     page("index.html","Bra Size Calculator: Find Your Bra & Bust Size (US, UK, EU, AU, India) | VelVora Intimates",desc,body,"calc",
-         [app_schema("index.html","Bra Size Calculator",desc),faq_schema(faqs),{"@context":"https://schema.org","@type":"Organization","name":BRAND,"url":DOMAIN+"/","logo":DOMAIN+"/favicon.png"}],1.0)
+         [app_schema("index.html","Bra Size Calculator",desc),faq_schema(faqs),{"@context":"https://schema.org","@type":"Organization","name":BRAND,"url":DOMAIN+"/","logo":DOMAIN+"/favicon.png"},{"@context":"https://schema.org","@type":"WebSite","name":"Bra Bust Calculator","alternateName":BRAND,"url":DOMAIN+"/","publisher":{"@type":"Organization","name":BRAND}}],1.0)
 
 def build_chart():
     # cup chart
@@ -34,7 +34,8 @@ def build_chart():
     # full grid
     bands=list(range(28,46,2)); diffs=list(range(1,10))
     grid_head='<tr><th>Underbust → band</th>'+''.join(f'<th>+{d}"</th>' for d in diffs)+'</tr>'
-    grid=''.join(f'<tr><td>{b}</td>'+''.join(f'<td>{size("US",b,d)}</td>' for d in diffs)+'</tr>' for b in bands)
+    cell=lambda b,d: f'<a href="{{P}}sizes/{b}-underbust-{b+d}-bust.html">{size("US",b,d)}</a>' if 30<=b<=40 and d<=10 else size("US",b,d)
+    grid=''.join(f'<tr><td>{b}</td>'+''.join(f'<td>{cell(b,d)}</td>' for d in diffs)+'</tr>' for b in bands)
     faqs=[("How do I read a bra size chart?","Find your band from your underbust measurement in the band chart. Then subtract your band from your bust measurement and find that difference in the cup chart. Combine them: band 34 with a 3 inch difference is 34C."),
           ("Are US and UK cup sizes the same?","They match up to DD. After that they split: the next US cups are DDD and G, while the UK goes E, F, FF, G. A US 34DDD is a UK 34E."),
           ("What is the EU bra size for 34C?","A US/UK 34C is a 75C in EU sizing. EU bands are measured in centimetres and go up in steps of 5."),
@@ -45,7 +46,7 @@ def build_chart():
 <div class="tbl"><table class="chart"><thead><tr><th>Underbust</th><th>US</th><th>UK</th><th>EU</th><th>AU / NZ</th></tr></thead><tbody>{band_rows}</tbody></table></div>
 <h2>Bra cup size chart</h2><p>Your cup comes from the difference between your bust measurement and your band size. Each inch (2.5 cm) is one cup.</p>
 <div class="tbl"><table class="chart"><thead><tr><th>Bust minus band</th><th>US</th><th>UK / AU / IN</th><th>EU</th></tr></thead><tbody>{cup_rows}</tbody></table></div>
-<h2>Full bra size chart (US)</h2><p>Find your band on the left and your bust-minus-band difference along the top.</p>
+<h2>Full bra size chart (US)</h2><p>Find your band on the left and your bust-minus-band difference along the top. Tap a size from 30 to 40 band to see how it is worked out, its sister sizes and its size in other countries.</p>
 <div class="tbl"><table class="chart"><thead>{grid_head}</thead><tbody>{grid}</tbody></table></div>
 <p>Need another country's size? Use the <a href="{{P}}bra-size-converter.html">bra size converter</a>.</p>
 </div>{faq_html(faqs)}{related([("index.html","Bra size calculator"),("bra-size-converter.html","Bra size converter"),("sister-size-calculator.html","Sister size chart"),("blog/how-to-measure-bra-size.html","How to measure bra size")])}'''

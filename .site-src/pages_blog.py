@@ -79,7 +79,7 @@ def build_blog():
     for slug_,title,desc,mins,art in reversed(POSTS):
         cards+=f'<a class="card" href="{{P}}blog/{slug_}.html"><div class="photo">{img_tag(slug_,"{P}",sizes="(max-width: 700px) 100vw, 400px")}</div><div class="body"><p class="kicker" style="margin:0">{mins} min read</p><h2>{title}</h2><p>{desc}</p><span class="more">Read more &rarr;</span></div></a>'
     body = hero(BRAND,"The VelVora Blog","Bra fit advice, measuring guides and style tips to help you feel comfortable and confident every day.") + f'<figure class="post-img">{img_tag("home","{P}",eager=True)}</figure>' + f'<div class="wrap"><div class="cards">{cards}</div></div>'
-    page("blog/index.html","Bra Fit & Sizing Blog | VelVora Intimates","Bra fit advice, how to measure bra size, sister sizes, bra types and style tips from VelVora Intimates.",body,"blog",[],0.6)
+    page("blog/index.html","Bra Fit & Sizing Blog | VelVora Intimates","Bra fit and sizing blog: how to measure bra size at home, sister sizes, bust vs band size, signs of a bad fit and a guide to 14 bra types.",body,"blog",[],0.6)
 
 def build_types_post():
     slug="bra-types-every-girl-should-know-2027"

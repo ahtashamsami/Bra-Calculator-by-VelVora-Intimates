@@ -228,3 +228,7 @@ footer:not(.vv-foot){display:none}
 .in-img{margin:24px 0}
 .in-img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--blush)}
 .in-img figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center}
+.vv-crumbs{font-size:13px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--line)}
+.vv-crumbs a{color:var(--wine);text-decoration:none}.vv-crumbs a:hover{text-decoration:underline}
+.vv-crumbs span[aria-hidden]{margin:0 6px;opacity:.6}
+.vv-404{text-align:center;padding:64px 0}

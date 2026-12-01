@@ -1,4 +1,4 @@
-import html, json, os
+import html, json, os, re
 DOMAIN = "https://brabustcalculator.com"
 BRAND = "VelVora Intimates"
 OUT = None
@@ -108,6 +108,26 @@ def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="we
         fig = f'<figure class="post-img">{img_tag(stem,"{P}",eager=True)}</figure>' if (stem in IMG and 'class="post-img"' not in body and stem!='index') else ''
         body = body.replace('<!--/hero-->', fig, 1)
 
+    title = TITLE.get(path, title)
+    # SEO: keep titles under 60 characters (drop brand suffix when it would be cut off in results)
+    if len(title)>60 and ' | ' in title: title = title.rsplit(' | ',1)[0]
+    # SEO: visible breadcrumbs + BreadcrumbList schema on every page except the homepage
+    schema = list(schema)
+    if path != 'index.html':
+        bc = next((x for x in schema if x.get('@type')=='BreadcrumbList'), None)
+        if not bc:
+            items=[("Home","index.html")]
+            if path.startswith('blog/') and path!='blog/index.html': items.append(("Blog","blog/index.html"))
+            if path.startswith('sizes/') and path!='sizes/index.html': items.append(("Bra size by measurements","sizes/index.html"))
+            items.append((CRUMB.get(path) or re.split(r'[:|&(]', title)[0].strip(), path))
+            bc = crumbs(items); schema.append(bc)
+        li = bc['itemListElement']
+        trail = ' <span aria-hidden="true">/</span> '.join(
+            (f'<a href="{x["item"].replace(DOMAIN,"")}">{e(x["name"])}</a>' if i<len(li)-1 else f'<span aria-current="page">{e(x["name"])}</span>')
+            for i,x in enumerate(li))
+        crumb_html = f'<nav class="vv-crumbs" aria-label="Breadcrumb"><div class="wrap">{trail}</div></nav>'
+    else:
+        crumb_html = ''
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schema)
     doc = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -119,11 +139,12 @@ def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="we
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og_img}">
 <link rel="icon" type="image/png" href="{pre}favicon.png"><link rel="apple-touch-icon" href="{pre}favicon.png">
 <link rel="stylesheet" href="{pre}assets/site.css">{ld}</head>
-<body>{nav(pre,cur)}
+<body>{nav(pre,cur)}{crumb_html}
 {body.replace("{P}",pre)}
 {footer(pre)}
 <script src="{pre}assets/calc.js" defer></script>
 </body></html>'''
+    doc = cleanlinks(doc)
     full = os.path.join(OUT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full,'w').write(doc)
     PAGES.append((url, priority))
@@ -167,3 +188,26 @@ def hero(kicker, h1, lede, extra=''):
 
 def related(pre_links):
     return '<aside class="vv-related"><h2>Related tools and guides</h2><div>' + ''.join(f'<a href="{{P}}{u}">{t} &rarr;</a>' for u,t in pre_links) + '</div></aside>'
+
+CRUMB = {"blog/index.html":"Blog","sizes/index.html":"Bra size by measurements"}
+def cleanlinks(doc):
+    """Internal links point straight at the clean, canonical URL (/bra-size-chart, not ../bra-size-chart.html).
+    Cloudflare Pages 308-redirects every .html URL, so .html links cost a redirect hop on each crawl."""
+    def fix(m):
+        attr, rel, frag = m.group(1), m.group(2), m.group(3) or ''
+        rel = re.sub(r'^(\.\./)+', '', rel)
+        if rel.endswith('index.html'): rel = rel[:-10]
+        elif rel.endswith('.html'): rel = rel[:-5]
+        return f'{attr}="/{rel}{frag}"'
+    return re.sub(r'(href)="((?:\.\./)*[a-z0-9/_-]*\.html)(#[^"]*)?"', fix, doc)
+
+# <title> overrides: primary keyword first, under 60 characters (H1s stay unchanged)
+TITLE = {
+ "index.html": "Bra Size Calculator: Find Your Bra & Bust Size (US, UK, EU)",
+ "bra-size-calculator-india.html": "Bra Size Calculator India: Indian Bra Size in Inches & CM",
+ "bra-size-calculator-pakistan.html": "Bra Size Calculator Pakistan: Find Your Size in Inches or CM",
+ "bra-size-calculator-uk.html": "UK Bra Size Calculator: Find Your UK Size in Inches or CM",
+ "nursing-bra-size-calculator.html": "Nursing Bra Size Calculator: During & After Pregnancy",
+ "sports-bra-size-calculator.html": "Sports Bra Size Calculator: Find Your Size (S, M, L)",
+ "blog/bra-types-every-girl-should-know-2027.html": "Types of Bras: 14 Bra Styles Every Girl Should Know (2027)",
+}
