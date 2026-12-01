@@ -1,0 +1,5 @@
+.git
+.site-src
+.assetsignore
+wrangler.jsonc
+README.md
