@@ -1,0 +1,106 @@
+import html, json, os
+DOMAIN = "https://brabustcalculator.com"
+BRAND = "VelVora Intimates"
+OUT = None
+PAGES = []  # (path, priority)
+
+US = ['AA','A','B','C','D','DD','DDD','G','H','I','J','K','L','M']
+UK = ['AA','A','B','C','D','DD','E','F','FF','G','GG','H','HH','J']
+EU = ['AA','A','B','C','D','E','F','G','H','I','J','K','L','M']
+CUPS = {'US':US,'UK':UK,'EU':EU,'AU':UK,'IN':UK}
+SYS = ['US','UK','EU','AU','IN']
+LABEL = {'US':'US','UK':'UK','EU':'EU','AU':'AU / NZ','IN':'India / Pakistan'}
+SHORT = {'US':'US','UK':'UK','EU':'EU','AU':'AU','IN':'IN/PK'}
+def band_out(s,b): return 70+(b-32)//2*5 if s=='EU' else (b-22 if s=='AU' else b)
+def size(s,band,d):
+    if band<28 or band>52 or d<0 or d>=len(US): return None
+    return f"{band_out(s,band)}{CUPS[s][d]}"
+def from_measure(u,b):
+    band=round(u)
+    if band%2: band+=1
+    band=max(band,28)
+    return band, max(0, round(b-band))
+def sisters(band,d):
+    return [(band+x,d+y) for x,y in ((-2,1),(2,-1)) if size('US',band+x,d+y)]
+
+e = html.escape
+def clean(path):
+    p = path.replace('index.html','')
+    if p.endswith('.html'): p = p[:-5]
+    return DOMAIN + '/' + p
+
+NAV = [("index.html","Calculator","calc"),("bra-size-chart.html","Size Chart","chart"),("bra-size-converter.html","Converter","conv"),("sister-size-calculator.html","Sister Sizes","sister"),("blog/index.html","Blog","blog")]
+def nav(pre, cur):
+    links = ''.join(f'<a href="{pre}{h}"{" aria-current=\"page\"" if k==cur else ""}>{t}</a>' for h,t,k in NAV)
+    return f'''<header class="vv-nav"><div class="vv-nav-in">
+<a class="vv-brand" href="{pre}index.html"><img src="{pre}favicon.png" alt="" width="36" height="36"><span>{BRAND}</span></a>
+<nav class="vv-links" aria-label="Main">{links}</nav></div></header>'''
+
+FOOTCOLS = [
+ ("Tools",[("index.html","Bra Size Calculator"),("bra-size-chart.html","Bra Size Chart"),("bra-size-converter.html","Bra Size Converter"),("sister-size-calculator.html","Sister Size Calculator"),("sizes/index.html","Bra Size by Measurements")]),
+ ("By country",[("bra-size-calculator-uk.html","UK Bra Size Calculator"),("bra-size-calculator-india.html","India Bra Size Calculator"),("bra-size-calculator-australia.html","Australia Bra Size Calculator"),("bra-size-calculator-pakistan.html","Pakistan Bra Size Calculator")]),
+ ("Guides",[("sports-bra-size-calculator.html","Sports Bra Size"),("nursing-bra-size-calculator.html","Nursing Bra Size"),("first-bra-size-calculator.html","First Bra Size for Teens"),("plus-size-bra-size-calculator.html","Plus Size Bra Size"),("bra-size-without-measuring-tape.html","Measure Without a Tape")]),
+ ("Blog",[("blog/how-to-measure-bra-size.html","How to Measure Bra Size"),("blog/what-is-sister-size.html","What Is a Sister Size?"),("blog/bust-size-vs-band-size.html","Bust vs Band Size"),("blog/why-does-my-bra-band-ride-up.html","Why Your Band Rides Up"),("blog/signs-you-wear-wrong-bra-size.html","Signs of the Wrong Size"),("blog/bra-types-every-girl-should-know-2027.html","Bra Types Guide 2027")]),
+]
+def footer(pre):
+    cols=''.join(f'<div><h3>{h}</h3><ul>'+''.join(f'<li><a href="{pre}{u}">{t}</a></li>' for u,t in L)+'</ul></div>' for h,L in FOOTCOLS)
+    return f'<footer class="vv-foot"><div class="vv-foot-in">{cols}</div><p>&copy; 2027 {BRAND} &middot; brabustcalculator.com. Results are a starting point; sizes vary between brands.</p></footer>'
+
+def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="website"):
+    pre = '../'*path.count('/')
+    url = clean(path)
+    ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schema)
+    doc = f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="{og_type}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="{BRAND}">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="{pre}favicon.png"><link rel="apple-touch-icon" href="{pre}favicon.png">
+<link rel="stylesheet" href="{pre}assets/site.css">{ld}</head>
+<body>{nav(pre,cur)}
+{body.replace("{P}",pre)}
+{footer(pre)}
+<script src="{pre}assets/calc.js" defer></script>
+</body></html>'''
+    full = os.path.join(OUT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full,'w').write(doc)
+    PAGES.append((url, priority))
+
+def faq_html(faqs, title="Frequently asked questions"):
+    return f'<section class="vv-faq"><h2>{title}</h2>' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faqs) + '</section>'
+def faq_schema(faqs):
+    import re
+    strip = lambda t: re.sub('<[^>]+>','',t)
+    return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":strip(q),"acceptedAnswer":{"@type":"Answer","text":strip(a)}} for q,a in faqs]}
+def article_schema(path,title,desc):
+    return {"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,"mainEntityOfPage":clean(path),"author":{"@type":"Organization","name":BRAND},"publisher":{"@type":"Organization","name":BRAND},"datePublished":"2026-12-01","dateModified":"2026-12-01"}
+def app_schema(path,name,desc):
+    return {"@context":"https://schema.org","@type":"WebApplication","name":name,"url":clean(path),"description":desc,"applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+def crumbs(items):
+    return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":clean(p)} for i,(n,p) in enumerate(items)]}
+
+def calc_widget(primary='US', heading='Find your size', sub='Measure without padding, or in a non-padded bra.'):
+    return f'''<div class="vv-pane vv-calc-pane" data-vv="calc" data-primary="{primary}">
+<h2>{heading}</h2><p class="vv-sub">{sub}</p>
+<div class="vv-units" role="group" aria-label="Measurement unit"><button type="button" data-unit="in" aria-pressed="true">Inches</button><button type="button" data-unit="cm" aria-pressed="false">Centimetres</button></div>
+<form novalidate>
+<div class="vv-field"><label for="vv-under">Underbust (band) measurement</label><div class="vv-input"><input id="vv-under" class="vv-under" type="number" inputmode="decimal" step="0.1" min="0" placeholder="e.g. 32"><span class="vv-unit">in</span></div><small>Snug around your ribcage, just below the bust.</small></div>
+<div class="vv-field"><label for="vv-bust">Bust measurement</label><div class="vv-input"><input id="vv-bust" class="vv-bust" type="number" inputmode="decimal" step="0.1" min="0" placeholder="e.g. 36"><span class="vv-unit">in</span></div><small>Loosely around the fullest part of your bust.</small></div>
+<button type="submit" class="vv-btn">Calculate my size</button><p class="vv-error" role="alert"></p></form>
+<div class="vv-result" aria-live="polite"><div class="vv-label vv-size-sys">Your bra size</div><div class="vv-size">34C</div><div class="vv-bust vv-bustline"></div>
+<table class="vv-table"><thead><tr></tr></thead><tbody><tr></tr></tbody></table><div class="vv-sister"></div></div>
+<p class="vv-note">Shows your size in US, UK, EU, Australian and Indian/Pakistani sizing, plus sister sizes. Sizes vary between brands, so treat this as your starting point.</p></div>'''
+
+def picker_html(kind, title, sub):
+    opts=''.join(f'<option value="{s}">{LABEL[s]}</option>' for s in SYS)
+    return f'''<div class="vv-pane vv-tool" data-vv="{kind}"><h2>{title}</h2><p class="vv-sub">{sub}</p>
+<div class="vv-pick"><label>Sizing system<select class="vv-sys">{opts}</select></label><label>Band<select class="vv-band"></select></label><label>Cup<select class="vv-cup"></select></label></div>
+<div class="vv-out" aria-live="polite"></div></div>'''
+
+def hero(kicker, h1, lede, extra=''):
+    return f'<div class="hero"><div class="wrap"><p class="kicker">{kicker}</p><h1>{h1}</h1><p class="lede">{lede}</p>{extra}</div></div>'
+
+def related(pre_links):
+    return '<aside class="vv-related"><h2>Related tools and guides</h2><div>' + ''.join(f'<a href="{{P}}{u}">{t} &rarr;</a>' for u,t in pre_links) + '</div></aside>'

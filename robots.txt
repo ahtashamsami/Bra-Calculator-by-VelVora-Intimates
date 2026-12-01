@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brabustcalculator.com/sitemap.xml

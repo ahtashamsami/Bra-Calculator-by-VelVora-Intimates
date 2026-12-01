@@ -1,151 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bra Calculator by VelVora Intimates</title>
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAACW1JREFUeJztW21wVFcZft672RgMECAmfAUIHxVaaaWQAqNiiwP140edQXHGjqPij1KmFCvVGf8o8kNnkLaBhASSUo0/dBCc2jpaf6gFxrGUJAtthZaWFkjSfN79vrt3796P8/ojyX6xu/duks06A8+v5J73vOe5zzn3nPe85ywxM+5kSKUmUGrcFaDUBEqNuwKUmkCpcccLUFaqhrtf3r/CsqxtAEAQ/9i4s/lmKXhQKeKAi3/84S4itAKoGHukEfGeh3Y2dUw3F8cCHFy7tnwkXHFeAh8Z7lv5p9N82ppIg90v718hTOsqki8/Dg0k7pvoSDhIW8u8S8LfEKBnamdrDx+4ckV3Us/xHCAHK2cRYTMTnapdcsOzb+mGLRMhKgxzO25/eQCoIHZtm4jPfUs3bJGXKR4mOkWEzaHQ7JlO6zqfBMuNpFPCZwXR+b31Dc/vbmhwF0KWJco55LjA73F3Q4P76foNLwii82A8MP5clOtFEMAqy3RKYOx3y3h9b92maqduXC7XPwFoWYo0SOJfTv3sXtzwKbeMs8z0IwCUWiZMMfUCkBC5bL9ALuvcU8s3LnDip2HHCzeIeA/SRdAAPOn0+99d37DQXYZzAD6frdxgl+P3ci4AQc1VxsBaEuKc05Hw0M6mDpC4j0BPEOgJIaR7N37r6O+c1N1bt6nazTgL4DO5uVJOrplwHAcwRMxGr9Xssv7c/thjX1n3xa9u3fjjPa8ByPlNj/X2iw6bp87njn/tP51nX4fLOgNgdV5jKXdnZcLxCNDdUtTOhoAt196TjzHT1s5DJx516tsOXYfbvsxMW/s8fS0AttrZu8qkqReg/YYnjOyTVxoEsMs3LK9mCds9h9rvd+o/FzyH2u8X4G1eWb5HEHY5qBJr/vCi4tS/YwHGlqgeWzvLgjw8vE3X4pVCsr55rrXV8YycCc/B9k9aLrEjHtNmegeHHxVCOKnWU8hyWuhm6JadgRAMYYmKgb7+hwWosjIifb3ANhIwK6wdzJg1+HH/w8ISFexAAGYuKJIsSAAGbJ0zMwzdgBqN3hvyB+oE4cFLja2rCmkHAC41tq6CROtC/mCdGlXXGLoBJx1LEt0qpJ2CBJDAl53YxbU4AEAeGn4EAEyDCg5xTTEaFstDQ4+k+rQDszOO4yhIACKpy4ndOFldN+b7ZO9KJlrV+dzJ5U7bufz8S8tY8CrfiLxK1435qT7t4HJxp9N2gAIFqO6Z+V8AMTu7uJZcLPwj3s+NNmR9yWk7htC3A4Df69uczWceqNU3q646bWeUVwE4wGdNMC7a2Wlqchk2DKPW7/PVWyzWvHWkY45d3beOdMxhYLXf56s3xno/02dOMDoP8FnT3jCJglNiRPR3OxslpAApE1bQG1gHEOmmtt6urm6a6wGioOx/MNEm86hPO24S/mZrlIGCBTAZr9namCY0NfmlxGOxFTFVrYLgDXZ1ma31Wiw2O65piTkjFo3BNO07VoCLL8Dx3q4rcBAPpPYYA+Qf8a1lovkXGk8szlVntIwXeIflBzhlixsOh51Qu9Fyy/OeE8NUTCwrTPQHOxMlg3QkElkDAC4da3PVGS+LRqJpm51I2MHwZ/ze1igLJiSAyzI7kGenBwAhfwjCTKYNLdOcEwqGFkLiT+eqQ4TV4UBwkWWaiclSWAIhf8iWk1VG0yfA0b7L1wF6M5+NEBaUYDrxkD+wBiQtudDYOCPT/kJj4wyWqC4cCKb1fjgQgBB2+Vd+o/VG1/tO+adiMgcjx+0M/F5/2v+aqq5kZsltzViZaVuuV65iZikaVdPCZr83YEuER1PsE8KEBTBq+BSAj/PZBP1BCCu5gTFNq0qNROeZQtz2GQjie6JKtNqyrNmJZ5ZAyB+0o9JfOzN+pjD2SUxYgLbuboOBlnw2QlgI+tJ7MBQIrpAIyzJtmXiZEgiuSH0W9DkY/sRHnZ4BZMOkzgbLJesEgLxj1Ds8nPa/GlXrAWnBuYMHk+m4M2dcABZEo9H6VFt5KL1uFvgNF7U7Z3w7JiVA483LQQCH89koIQWxaDIo0uPxRUII9ydmz0+EuV0fyIuEEG5d1xeOP4urGqJKxI7Cr9s+6rZfIvJg0qfDM+JGE4ChfDa+4ZHE38zsjiiR2nJLqht/Jty0OBxW5jNz4pBlZHA4//6fIHNMy/sJOsGkBTg89HaUQb/IZ+MdkdNigkhYqTNZJAQA0WJViSQiRGFa8Mly3naZ6WctI1dsh4gdpuR+gNy7/CQDORMRlmnBO5J8IU3VFgGcOEhxgReMPhuFd0SGZead/C7JvctPTpI2gCkS4DSftkDSXuSJDof7BxM7RMOI1wJS4hDFglSt6/HROYEZIwN5Jz+WmJ+Z6Ol0JqbshkjLrc43mPGbXOV6XIdfHg2MTNOqMnWtxtPe7va0t7tNXasZX/8Dst8m+UEvNvV6/j1VvKf0iozpxrPIExwN9Q+AxkZBNBKrESGzWoTM6mhETawIQwODOf0TMCgQ/+kUUp5aAdo+6g6BaW+u8lhURTg4ukuMqWqtkFzzUOauVqNqDQAogRDUSJ4DKKYnW3vesY+NC8CUX5I61tv1KuU58xvo7QcA6HF9LglRDV1UG3F9XmpZdnBbc2/XX6aWbZFuiUWkWftAeCdrmaJACYRgGMZcgKosF6oMw5irBEKIKDn3/e8aJu0vBteiCPDbm2c1sPQ4cmSQB3r7YRrGXAJVloErTcOcO9CXs/c1ySUeb+vvdnzgWQiKdk/wWE/nVRD/JFtZRFEQ8vlnGaY+T9O06pDfX5kr68OMZ5tuXHq7WDyLelHy2C1PCxNeyVbW39NP4VBkqRqJ1Q309VM2Gya80tLbPeG9vhMU/aaoy132PQC3JSsjigLFF7SCXj9nS3kzcL2cLCfH4ZNC0QVouv5mmCTsAHBbavf9d68GPrh2LduyFhFMO8Z2m0XFtNwVbr7ZfQ1M30VGqDzUPzRjqG8wMz/IBPxgLP1edEzbZeljvV2vMvGv0h4y1wGUfk7A+GVzT/eEU1yFYlpvi9f2XPo5IXl8RSzVgLkmxeSvNX2eA9PJaVoFOMAs1BkV3ybgCgAweB6IxneF14wyfOcAs6N7MFOFktwWf7p+03JmqxPAIAHEwCIWvKmlz/PhdHMpyQ8mmm9dvCkx7wAwkxmziXhnKV4eKNEIGMdTSzd8HwBaej0dpeJQUgH+H3DH/2borgClJlBq3BWg1ARKjTtegP8BFL+O861zqPUAAAAASUVORK5CYII=">
-<link rel="stylesheet" href="assets/site.css">
-<meta name="description" content="Find your bra size in seconds with the VelVora Intimates bra calculator. Learn how to measure your band and bust correctly.">
-<style>
-  .vv-calc, .vv-calc * { box-sizing: border-box; }
-  .vv-calc {
-    --vv-wine: #7a2048; --vv-wine-dark: #5c1636; --vv-blush: #fbeef2; --vv-rose: #e7b6c6;
-    --vv-ink: #2b1d24; --vv-muted: #6d5b64; --vv-line: #ecdbe2; --vv-white: #fff;
-    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
-    color: var(--vv-ink); line-height: 1.6; max-width: 1180px; margin: 0 auto; padding: 32px 20px 48px;
-  }
-  .vv-calc h1, .vv-calc h2, .vv-calc h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; margin: 0; line-height: 1.25; }
-  .vv-head { text-align: center; margin-bottom: 32px; }
-  .vv-logo { display: block; width: 64px; height: 64px; margin: 0 auto 10px; }
-  .vv-head h1 { font-size: clamp(26px, 4vw, 40px); color: var(--vv-wine); }
-  .vv-head h1 span { display: block; font-size: .45em; letter-spacing: .25em; text-transform: uppercase; color: var(--vv-muted); font-family: inherit; margin-top: 6px; }
-  .vv-head p { color: var(--vv-muted); max-width: 620px; margin: 12px auto 0; }
-  .vv-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-  .vv-pane { background: var(--vv-white); border: 1px solid var(--vv-line); border-radius: 18px; padding: 28px; box-shadow: 0 8px 30px rgba(122, 32, 72, .06); }
-  .vv-pane h2 { font-size: 24px; color: var(--vv-wine); margin-bottom: 6px; }
-  .vv-sub { color: var(--vv-muted); margin: 0 0 20px; font-size: 15px; }
-  .vv-calc-pane { background: linear-gradient(180deg, var(--vv-blush), #fff 70%); position: sticky; top: 20px; }
-
-  .vv-units { display: inline-flex; background: #fff; border: 1px solid var(--vv-rose); border-radius: 999px; padding: 4px; margin-bottom: 20px; }
-  .vv-units button { border: 0; background: transparent; padding: 8px 20px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; color: var(--vv-wine); cursor: pointer; }
-  .vv-units button[aria-pressed="true"] { background: var(--vv-wine); color: #fff; }
-
-  .vv-field { margin-bottom: 18px; }
-  .vv-field label { display: block; font-weight: 600; margin-bottom: 6px; }
-  .vv-field small { display: block; color: var(--vv-muted); font-size: 13px; margin-top: 4px; }
-  .vv-input { position: relative; }
-  .vv-input input { width: 100%; font: inherit; font-size: 18px; padding: 12px 56px 12px 14px; border: 1.5px solid var(--vv-line); border-radius: 12px; background: #fff; color: var(--vv-ink); }
-  .vv-input input:focus { outline: none; border-color: var(--vv-wine); box-shadow: 0 0 0 3px rgba(122, 32, 72, .15); }
-  .vv-input .vv-unit { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--vv-muted); font-size: 14px; pointer-events: none; }
-
-  .vv-btn { width: 100%; border: 0; background: var(--vv-wine); color: #fff; font: inherit; font-size: 17px; font-weight: 600; padding: 14px; border-radius: 12px; cursor: pointer; transition: background .15s; }
-  .vv-btn:hover { background: var(--vv-wine-dark); }
-  .vv-error { color: #b3261e; font-size: 14px; margin: 12px 0 0; min-height: 1em; }
-
-  .vv-result { margin-top: 22px; border-radius: 16px; background: var(--vv-wine); color: #fff; padding: 22px; text-align: center; display: none; }
-  .vv-result.vv-show { display: block; animation: vvIn .3s ease; }
-  @keyframes vvIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  .vv-result .vv-label { font-size: 13px; letter-spacing: .15em; text-transform: uppercase; opacity: .85; }
-  .vv-result .vv-size { font-family: Georgia, serif; font-size: 56px; font-weight: 700; line-height: 1.1; margin: 4px 0 6px; }
-  .vv-result .vv-bust { font-size: 15px; opacity: .92; }
-  .vv-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; background: rgba(255,255,255,.1); border-radius: 10px; overflow: hidden; }
-  .vv-table th, .vv-table td { padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,.15); }
-  .vv-table th { font-weight: 600; opacity: .85; }
-  .vv-table tr:last-child td { border-bottom: 0; }
-  .vv-sister { margin-top: 14px; font-size: 14px; opacity: .95; }
-  .vv-note { font-size: 12.5px; color: var(--vv-muted); margin: 16px 0 0; }
-
-  .vv-figure { display: flex; justify-content: center; margin: 4px 0 18px; }
-  .vv-figure svg { width: 100%; max-width: 300px; height: auto; }
-  .vv-step { display: grid; grid-template-columns: 40px 1fr; gap: 14px; margin-bottom: 20px; }
-  .vv-num { width: 40px; height: 40px; border-radius: 50%; background: var(--vv-blush); color: var(--vv-wine); font-weight: 700; display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-size: 18px; border: 1px solid var(--vv-rose); }
-  .vv-step h3 { font-size: 18px; margin-bottom: 4px; }
-  .vv-step p { margin: 0; color: var(--vv-muted); font-size: 15px; }
-  .vv-tips { background: var(--vv-blush); border-radius: 14px; padding: 18px 20px; margin-top: 8px; }
-  .vv-tips h3 { font-size: 17px; color: var(--vv-wine); margin-bottom: 8px; }
-  .vv-tips ul { margin: 0; padding-left: 20px; color: var(--vv-ink); font-size: 14.5px; }
-  .vv-tips li { margin-bottom: 6px; }
-  .vv-fit { margin-top: 18px; }
-  .vv-fit h3 { font-size: 17px; color: var(--vv-wine); margin-bottom: 8px; }
-  .vv-fit dl { margin: 0; font-size: 14.5px; }
-  .vv-fit dt { font-weight: 600; }
-  .vv-fit dd { margin: 0 0 10px; color: var(--vv-muted); }
-
-  .vv-blog-teaser { margin-top: 32px; border: 1px solid var(--vv-line); background: var(--vv-blush); border-radius: 18px; padding: 22px 26px; display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-  .vv-blog-teaser p { margin: 0; font-size: 13px; font-weight: 700; color: var(--vv-wine); }
-  .vv-blog-teaser h2 { font-size: 22px; margin: 4px 0; }
-  .vv-blog-teaser span { color: var(--vv-muted); font-size: 15px; }
-  .vv-blog-teaser a { background: var(--vv-wine); color: #fff; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 12px; }
-
-  @media (max-width: 860px) {
-    .vv-grid { grid-template-columns: 1fr; }
-    .vv-calc-pane { position: static; }
-    .vv-pane { padding: 22px 18px; }
-    .vv-result .vv-size { font-size: 46px; }
-  }
-</style>
-</head>
-<body style="margin:0;background:#fff;">
-<header class="vv-nav"><div class="vv-nav-in">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bra Size Calculator: Find Your Bra &amp; Bust Size (US, UK, EU, AU, India) | VelVora Intimates</title>
+<meta name="description" content="Free bra size calculator: find your bra and bust size in inches or cm. Get US, UK, EU, Australian and Indian sizes plus sister sizes in one minute.">
+<link rel="canonical" href="https://brabustcalculator.com/">
+<meta property="og:type" content="website"><meta property="og:title" content="Bra Size Calculator: Find Your Bra &amp; Bust Size (US, UK, EU, AU, India) | VelVora Intimates"><meta property="og:description" content="Free bra size calculator: find your bra and bust size in inches or cm. Get US, UK, EU, Australian and Indian sizes plus sister sizes in one minute."><meta property="og:url" content="https://brabustcalculator.com/"><meta property="og:site_name" content="VelVora Intimates">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
+<link rel="stylesheet" href="assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Bra Size Calculator", "url": "https://brabustcalculator.com/", "description": "Free bra size calculator: find your bra and bust size in inches or cm. Get US, UK, EU, Australian and Indian sizes plus sister sizes in one minute.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate my bra size from bust and underbust?", "acceptedAnswer": {"@type": "Answer", "text": "Measure snugly around your ribcage just under the bust (underbust) and loosely around the fullest part of the bust. Round the underbust to the nearest even number to get your band. Subtract the band from the bust: each inch of difference is one cup size (1 = A, 2 = B, 3 = C, 4 = D, 5 = DD). For example, 32 underbust and 36 bust gives 32D."}}, {"@type": "Question", "name": "How do I calculate bra size in cm?", "acceptedAnswer": {"@type": "Answer", "text": "Measure in centimetres and switch the calculator to cm. It converts automatically. If you do it by hand, every 2.5 cm of difference between bust and band is one cup size, and EU band sizes go up in steps of 5 cm (70, 75, 80, 85 and so on)."}}, {"@type": "Question", "name": "What is a sister size in bras?", "acceptedAnswer": {"@type": "Answer", "text": "Sister sizes hold the same cup volume on a different band. When you go one band size down, go one cup up (34C to 32D). When you go one band up, go one cup down (34C to 36B). Our calculator shows your sister sizes with every result."}}, {"@type": "Question", "name": "What is the difference between bust size and band size?", "acceptedAnswer": {"@type": "Answer", "text": "Band size is the number in your bra size and comes from your underbust (ribcage) measurement. Bust size is the measurement around the fullest part of your chest. The difference between the two decides your cup letter."}}, {"@type": "Question", "name": "Why does my bra band ride up at the back?", "acceptedAnswer": {"@type": "Answer", "text": "A band that rides up is almost always too loose. Try one band size smaller and one cup size larger to keep the same cup volume, for example 36B to 34C. The band should sit level and snug on the loosest hook."}}, {"@type": "Question", "name": "What are the signs I am wearing the wrong bra size?", "acceptedAnswer": {"@type": "Answer", "text": "Common signs are a band that rides up, straps that dig in or slip off, cups that gap or that you spill out of, a centre that doesn't sit flat against your chest, and underwire poking your sides. See all the signs."}}, {"@type": "Question", "name": "Is this bra size calculator accurate?", "acceptedAnswer": {"@type": "Answer", "text": "It uses the standard measuring method used by most brands and gives a reliable starting size. Bras still fit differently between brands and styles, so try your calculated size and its sister sizes, and use the fit checks on this page."}}, {"@type": "Question", "name": "Which countries' sizes does it show?", "acceptedAnswer": {"@type": "Answer", "text": "Every result shows US, UK, EU, Australian/New Zealand and India/Pakistan sizes. Indian and Pakistani brands mostly label bands in inches with UK-style cups, but a few use their own charts, so check the brand's guide too."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "VelVora Intimates", "url": "https://brabustcalculator.com/", "logo": "https://brabustcalculator.com/favicon.png"}</script></head>
+<body><header class="vv-nav"><div class="vv-nav-in">
 <a class="vv-brand" href="index.html"><img src="favicon.png" alt="" width="36" height="36"><span>VelVora Intimates</span></a>
-<nav class="vv-links" aria-label="Main"><a href="index.html" aria-current="page">Bra Calculator</a><a href="blog/index.html">Blog</a></nav>
-</div></header>
-
-<section class="vv-calc" id="vv-bra-calculator">
-  <header class="vv-head">
-    <img class="vv-logo" src="data:image/png;base64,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" alt="VelVora Intimates logo" width="64" height="64">
-    <h1>Bra Calculator <span>by VelVora Intimates</span></h1>
-    <p>Two simple measurements are all you need. Enter them in the calculator and follow our measuring guide for an accurate fit.</p>
-  </header>
-
-  <div class="vv-grid">
-    <!-- LEFT PANE: CALCULATOR -->
-    <div class="vv-pane vv-calc-pane">
-      <h2>Find your size</h2>
-      <p class="vv-sub">Measure without padding, or in a non-padded bra.</p>
-
-      <div class="vv-units" role="group" aria-label="Measurement unit">
-        <button type="button" data-unit="in" aria-pressed="true">Inches</button>
-        <button type="button" data-unit="cm" aria-pressed="false">Centimetres</button>
-      </div>
-
-      <form id="vv-form" novalidate>
-        <div class="vv-field">
-          <label for="vv-under">Underbust (band) measurement</label>
-          <div class="vv-input">
-            <input id="vv-under" type="number" inputmode="decimal" step="0.1" min="0" placeholder="e.g. 32" required>
-            <span class="vv-unit">in</span>
-          </div>
-          <small>Snug around your ribcage, just below the bust.</small>
-        </div>
-        <div class="vv-field">
-          <label for="vv-bust">Bust measurement</label>
-          <div class="vv-input">
-            <input id="vv-bust" type="number" inputmode="decimal" step="0.1" min="0" placeholder="e.g. 36" required>
-            <span class="vv-unit">in</span>
-          </div>
-          <small>Loosely around the fullest part of your bust.</small>
-        </div>
-        <button type="submit" class="vv-btn">Calculate my size</button>
-        <p class="vv-error" id="vv-error" role="alert"></p>
-      </form>
-
-      <div class="vv-result" id="vv-result" aria-live="polite">
-        <div class="vv-label">Your bra size</div>
-        <div class="vv-size" id="vv-size">34C</div>
-        <div class="vv-bust" id="vv-bustline"></div>
-        <table class="vv-table">
-          <thead><tr><th>US</th><th>UK</th><th>EU</th></tr></thead>
-          <tbody><tr><td id="vv-us"></td><td id="vv-uk"></td><td id="vv-eu"></td></tr></tbody>
-        </table>
-        <div class="vv-sister" id="vv-sister"></div>
-      </div>
-      <p class="vv-note">This calculator gives a starting point. Sizes can vary between styles and brands, so always check the fit tips.</p>
-    </div>
-
-    <!-- RIGHT PANE: HOW TO MEASURE -->
+<nav class="vv-links" aria-label="Main"><a href="index.html" aria-current="page">Calculator</a><a href="bra-size-chart.html">Size Chart</a><a href="bra-size-converter.html">Converter</a><a href="sister-size-calculator.html">Sister Sizes</a><a href="blog/index.html">Blog</a></nav></div></header>
+<main><section class="vv-calc" id="vv-bra-calculator">
+<header class="vv-head"><img class="vv-logo" src="favicon.png" alt="VelVora Intimates logo" width="64" height="64">
+<h1>Bra Size Calculator <span>Find your bra &amp; bust size</span></h1>
+<p>Two measurements, one minute. Get your size in US, UK, EU, Australian and Indian sizes, plus your sister sizes, in inches or centimetres.</p></header>
+<div class="vv-grid"><div class="vv-pane vv-calc-pane" data-vv="calc" data-primary="US">
+<h2>Find your size</h2><p class="vv-sub">Measure without padding, or in a non-padded bra.</p>
+<div class="vv-units" role="group" aria-label="Measurement unit"><button type="button" data-unit="in" aria-pressed="true">Inches</button><button type="button" data-unit="cm" aria-pressed="false">Centimetres</button></div>
+<form novalidate>
+<div class="vv-field"><label for="vv-under">Underbust (band) measurement</label><div class="vv-input"><input id="vv-under" class="vv-under" type="number" inputmode="decimal" step="0.1" min="0" placeholder="e.g. 32"><span class="vv-unit">in</span></div><small>Snug around your ribcage, just below the bust.</small></div>
+<div class="vv-field"><label for="vv-bust">Bust measurement</label><div class="vv-input"><input id="vv-bust" class="vv-bust" type="number" inputmode="decimal" step="0.1" min="0" placeholder="e.g. 36"><span class="vv-unit">in</span></div><small>Loosely around the fullest part of your bust.</small></div>
+<button type="submit" class="vv-btn">Calculate my size</button><p class="vv-error" role="alert"></p></form>
+<div class="vv-result" aria-live="polite"><div class="vv-label vv-size-sys">Your bra size</div><div class="vv-size">34C</div><div class="vv-bust vv-bustline"></div>
+<table class="vv-table"><thead><tr></tr></thead><tbody><tr></tr></tbody></table><div class="vv-sister"></div></div>
+<p class="vv-note">Shows your size in US, UK, EU, Australian and Indian/Pakistani sizing, plus sister sizes. Sizes vary between brands, so treat this as your starting point.</p></div>
+<!-- RIGHT PANE: HOW TO MEASURE -->
     <div class="vv-pane">
       <h2>How to measure</h2>
       <p class="vv-sub">Use a soft measuring tape and stand straight in front of a mirror.</p>
@@ -206,70 +85,10 @@
         </dl>
       </div>
     </div>
-  </div>
-  <aside class="vv-blog-teaser">
-    <div><p>From the blog</p><h2>Bra Types Every Girl Should Know In 2027</h2><span>14 bra styles, what each is best for and what to wear it with.</span></div>
-    <a href="blog/bra-types-every-girl-should-know-2027.html">Read the guide &rarr;</a>
-  </aside>
-</section>
-
-<script>
-(function () {
-  var root = document.getElementById('vv-bra-calculator');
-  if (!root) return;
-  var unit = 'in';
-  var US = ['AA','A','B','C','D','DD','DDD','G','H','I','J','K'];
-  var UK = ['AA','A','B','C','D','DD','E','F','FF','G','GG','H'];
-  var EU = ['AA','A','B','C','D','E','F','G','H','I','J','K'];
-  var under = root.querySelector('#vv-under'), bust = root.querySelector('#vv-bust');
-  var err = root.querySelector('#vv-error'), res = root.querySelector('#vv-result');
-
-  root.querySelectorAll('.vv-units button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var next = b.getAttribute('data-unit');
-      if (next === unit) return;
-      [under, bust].forEach(function (inp) {
-        var v = parseFloat(inp.value);
-        if (!isNaN(v)) inp.value = (next === 'cm' ? v * 2.54 : v / 2.54).toFixed(1).replace(/\.0$/, '');
-      });
-      unit = next;
-      root.querySelectorAll('.vv-units button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      root.querySelectorAll('.vv-unit').forEach(function (s) { s.textContent = unit; });
-      under.placeholder = unit === 'cm' ? 'e.g. 81' : 'e.g. 32';
-      bust.placeholder = unit === 'cm' ? 'e.g. 91' : 'e.g. 36';
-    });
-  });
-
-  function sizeFor(band, diff) {
-    if (diff < 0 || diff >= US.length || band < 28 || band > 52) return null;
-    return { band: band, us: band + US[diff], uk: band + UK[diff], eu: (70 + (band - 32) / 2 * 5) + EU[diff] };
-  }
-
-  root.querySelector('#vv-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    err.textContent = ''; res.classList.remove('vv-show');
-    var u = parseFloat(under.value), b = parseFloat(bust.value);
-    if (isNaN(u) || isNaN(b) || u <= 0 || b <= 0) { err.textContent = 'Please enter both measurements.'; return; }
-    var uIn = unit === 'cm' ? u / 2.54 : u, bIn = unit === 'cm' ? b / 2.54 : b;
-    if (uIn < 22 || uIn > 52) { err.textContent = 'The underbust measurement looks out of range. Please check it.'; return; }
-    if (bIn <= uIn) { err.textContent = 'Your bust measurement should be larger than your underbust.'; return; }
-    var band = Math.round(uIn); if (band % 2) band += 1; if (band < 28) band = 28;
-    var diff = Math.round(bIn - band);
-    if (diff < 0) diff = 0;
-    var s = sizeFor(band, diff);
-    if (!s) { err.textContent = 'Your size is outside our chart. Please contact us for a personal fitting.'; return; }
-    root.querySelector('#vv-size').textContent = s.us;
-    root.querySelector('#vv-us').textContent = s.us;
-    root.querySelector('#vv-uk').textContent = s.uk;
-    root.querySelector('#vv-eu').textContent = s.eu;
-    var bustCm = Math.round(bIn * 2.54), bustInR = Math.round(bIn * 10) / 10;
-    root.querySelector('#vv-bustline').textContent = 'Bust size: ' + bustInR + ' in (' + bustCm + ' cm)';
-    var sis = [sizeFor(band - 2, diff + 1), sizeFor(band + 2, diff - 1)].filter(Boolean).map(function (x) { return x.us; });
-    root.querySelector('#vv-sister').textContent = sis.length ? 'Sister sizes to try: ' + sis.join(' or ') : '';
-    res.classList.add('vv-show');
-    if (window.innerWidth < 860) res.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
-})();
-</script>
-</body>
-</html>
+</div></section>
+<section class="vv-faq"><h2>Frequently asked questions</h2><details><summary>How do I calculate my bra size from bust and underbust?</summary><p>Measure snugly around your ribcage just under the bust (underbust) and loosely around the fullest part of the bust. Round the underbust to the nearest even number to get your band. Subtract the band from the bust: each inch of difference is one cup size (1 = A, 2 = B, 3 = C, 4 = D, 5 = DD). For example, 32 underbust and 36 bust gives 32D.</p></details><details><summary>How do I calculate bra size in cm?</summary><p>Measure in centimetres and switch the calculator to cm. It converts automatically. If you do it by hand, every 2.5 cm of difference between bust and band is one cup size, and EU band sizes go up in steps of 5 cm (70, 75, 80, 85 and so on).</p></details><details><summary>What is a sister size in bras?</summary><p>Sister sizes hold the same cup volume on a different band. When you go one band size down, go one cup up (34C to 32D). When you go one band up, go one cup down (34C to 36B). Our calculator shows your sister sizes with every result.</p></details><details><summary>What is the difference between bust size and band size?</summary><p>Band size is the number in your bra size and comes from your underbust (ribcage) measurement. Bust size is the measurement around the fullest part of your chest. The difference between the two decides your cup letter.</p></details><details><summary>Why does my bra band ride up at the back?</summary><p>A band that rides up is almost always too loose. Try one band size smaller and one cup size larger to keep the same cup volume, for example 36B to 34C. The band should sit level and snug on the loosest hook.</p></details><details><summary>What are the signs I am wearing the wrong bra size?</summary><p>Common signs are a band that rides up, straps that dig in or slip off, cups that gap or that you spill out of, a centre that doesn't sit flat against your chest, and underwire poking your sides. <a href="blog/signs-you-wear-wrong-bra-size.html">See all the signs</a>.</p></details><details><summary>Is this bra size calculator accurate?</summary><p>It uses the standard measuring method used by most brands and gives a reliable starting size. Bras still fit differently between brands and styles, so try your calculated size and its sister sizes, and use the fit checks on this page.</p></details><details><summary>Which countries' sizes does it show?</summary><p>Every result shows US, UK, EU, Australian/New Zealand and India/Pakistan sizes. Indian and Pakistani brands mostly label bands in inches with UK-style cups, but a few use their own charts, so check the brand's guide too.</p></details></section>
+<aside class="vv-related"><h2>Related tools and guides</h2><div><a href="bra-size-chart.html">Bra size chart &rarr;</a><a href="bra-size-converter.html">Bra size converter &rarr;</a><a href="sister-size-calculator.html">Sister size calculator &rarr;</a><a href="sizes/index.html">Bra size by measurements &rarr;</a><a href="blog/how-to-measure-bra-size.html">How to measure bra size &rarr;</a></div></aside>
+<div class="vv-calc"><aside class="vv-blog-teaser"><div><p>From the blog</p><h2>Bra Types Every Girl Should Know In 2027</h2><span>14 bra styles, what each is best for and what to wear it with.</span></div><a href="blog/bra-types-every-girl-should-know-2027.html">Read the guide &rarr;</a></aside></div></main>
+<footer class="vv-foot"><div class="vv-foot-in"><div><h3>Tools</h3><ul><li><a href="index.html">Bra Size Calculator</a></li><li><a href="bra-size-chart.html">Bra Size Chart</a></li><li><a href="bra-size-converter.html">Bra Size Converter</a></li><li><a href="sister-size-calculator.html">Sister Size Calculator</a></li><li><a href="sizes/index.html">Bra Size by Measurements</a></li></ul></div><div><h3>By country</h3><ul><li><a href="bra-size-calculator-uk.html">UK Bra Size Calculator</a></li><li><a href="bra-size-calculator-india.html">India Bra Size Calculator</a></li><li><a href="bra-size-calculator-australia.html">Australia Bra Size Calculator</a></li><li><a href="bra-size-calculator-pakistan.html">Pakistan Bra Size Calculator</a></li></ul></div><div><h3>Guides</h3><ul><li><a href="sports-bra-size-calculator.html">Sports Bra Size</a></li><li><a href="nursing-bra-size-calculator.html">Nursing Bra Size</a></li><li><a href="first-bra-size-calculator.html">First Bra Size for Teens</a></li><li><a href="plus-size-bra-size-calculator.html">Plus Size Bra Size</a></li><li><a href="bra-size-without-measuring-tape.html">Measure Without a Tape</a></li></ul></div><div><h3>Blog</h3><ul><li><a href="blog/how-to-measure-bra-size.html">How to Measure Bra Size</a></li><li><a href="blog/what-is-sister-size.html">What Is a Sister Size?</a></li><li><a href="blog/bust-size-vs-band-size.html">Bust vs Band Size</a></li><li><a href="blog/why-does-my-bra-band-ride-up.html">Why Your Band Rides Up</a></li><li><a href="blog/signs-you-wear-wrong-bra-size.html">Signs of the Wrong Size</a></li><li><a href="blog/bra-types-every-girl-should-know-2027.html">Bra Types Guide 2027</a></li></ul></div></div><p>&copy; 2027 VelVora Intimates &middot; brabustcalculator.com. Results are a starting point; sizes vary between brands.</p></footer>
+<script src="assets/calc.js" defer></script>
+</body></html>
