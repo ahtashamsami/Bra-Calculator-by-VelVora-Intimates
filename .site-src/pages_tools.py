@@ -82,3 +82,27 @@ def build_sister():
 {faq_html(faqs)}{related([("index.html","Bra size calculator"),("bra-size-chart.html","Bra size chart"),("bra-size-converter.html","Bra size converter")])}'''
     desc="Bra sister size calculator and chart: enter your size to find sister sizes with the same cup volume on a smaller or larger band, in US, UK, EU and AU sizes."
     page("sister-size-calculator.html","Sister Size Calculator & Bra Sister Size Chart | VelVora Intimates",desc,body,"sister",[app_schema("sister-size-calculator.html","Bra Sister Size Calculator",desc),faq_schema(faqs)],0.8)
+
+def build_about():
+    body = hero("About", "About VelVora Intimates &amp; How Our Bra Size Calculator Works",
+        "VelVora Intimates makes free tools and guides that help you find a bra that fits. This page explains exactly how our calculator works, so you can check every result yourself.") + '''<div class="prose">
+<h2>Who we are</h2>
+<p>VelVora Intimates is a lingerie brand focused on comfort and fit. We built brabustcalculator.com because most people wear the wrong bra size, and finding the right one should not need a shop visit or a sales pitch. Every tool on this site is free and works without an account.</p>
+<h2>Our sizing method</h2>
+<ol><li><b>Band size:</b> your underbust measurement in inches, rounded to the nearest whole inch, then up to the next even number if it is odd (31 becomes 32). The smallest band we show is 28.</li>
+<li><b>Cup size:</b> your bust measurement minus your band size. Each full inch of difference is one cup: 0 = AA, 1 = A, 2 = B, 3 = C, 4 = D, 5 = DD.</li>
+<li><b>Centimetres:</b> measurements in cm are divided by 2.54 and then follow the same steps.</li>
+<li><b>Other countries:</b> US and UK bands are the same; EU bands are 70 for a 32 and go up by 5 for every 2 inches; Australian bands are the inch band minus 22. Cups follow each country's lettering (US: DD, DDD, G; UK, AU and India: DD, E, F, FF; EU: E, F, G).</li>
+<li><b>Sister sizes:</b> one band down and one cup up, or one band up and one cup down.</li></ol>
+<p>The full conversion tables are on the <a href="{P}bra-size-chart.html">bra size chart</a> and <a href="{P}bra-size-converter.html">bra size converter</a> pages.</p>
+<h2>Why we do not add inches to the band</h2>
+<p>Some older guides add 4 or 5 inches to the underbust. That method dates from bras with little stretch. Modern bands stretch, so adding inches usually gives a band that is too loose. We use the underbust measurement directly, which matches how most brands size today.</p>
+<h2>Limits of any calculator</h2>
+<p>A calculator gives a reliable starting size, but brands, fabrics and cup shapes vary. Always check the fit: the band level and snug on the loosest hook, cups smooth with no gaps or spilling, and the centre flat against your chest. If something is off, our <a href="{P}blog/signs-you-wear-wrong-bra-size.html">fit guide</a> tells you which size to try next.</p>
+<h2>Privacy</h2>
+<p>Your measurements are calculated in your browser and are not sent to us or stored anywhere.</p>
+</div>'''
+    desc = "About VelVora Intimates and how our free bra size calculator works: the exact band, cup, sister size and international conversion rules we use."
+    page("about.html", "About Us & Our Bra Sizing Method | VelVora Intimates", desc, body, None,
+         [{"@context":"https://schema.org","@type":"AboutPage","name":"About VelVora Intimates","url":clean("about.html"),"description":desc,
+           "publisher":{"@type":"Organization","name":BRAND,"url":DOMAIN+"/"}}], 0.5)

@@ -14,6 +14,33 @@ def style_note(band,d,us):
     if band>=38: t+=f" With a {band} band, the <a href=\"{{P}}plus-size-bra-size-calculator.html\">plus size bra guide</a> covers brands and fit tips for bands 38 and up."
     return t
 def slug(u,b): return f"sizes/{u}-underbust-{b}-bust.html"
+def mlink(band,d,text):
+    if band in UNDERS and 1<=d<=10: return f'<a href="{{P}}{slug(band,band+d)}">{text}</a>'
+    return text
+def extra_sections(u,b,band,dd,us):
+    rows=''
+    for k in (-2,-1,0,1,2):
+        bb,cc=band+2*k,dd-k
+        if not size('US',bb,cc): continue
+        lab=size('US',bb,cc)
+        cell=f'<b>{lab}</b>' if k==0 else mlink(bb,cc,lab)
+        note={-2:'much tighter band',-1:'tighter band',0:'your size',1:'looser band',2:'much looser band'}[k]
+        rows+=f'<tr><td>{cell}</td><td>{size("UK",bb,cc)}</td><td>{size("EU",bb,cc)}</td><td>{size("AU",bb,cc)}</td><td>{note}</td></tr>'
+    fix=[]
+    if size('US',band,dd+1): fix.append(("Spilling over the top or sides of the cups","cup too small",mlink(band,dd+1,size('US',band,dd+1))))
+    if dd>0 and size('US',band,dd-1): fix.append(("Gaps or wrinkles in the cups","cup too big",mlink(band,dd-1,size('US',band,dd-1))))
+    if size('US',band-2,dd+1): fix.append(("Band rides up at the back","band too loose",mlink(band-2,dd+1,size('US',band-2,dd+1))))
+    if dd>0 and size('US',band+2,dd-1): fix.append(("Band digs in, cups fit well","band too tight",mlink(band+2,dd-1,size('US',band+2,dd-1))))
+    fixrows=''.join(f'<tr><td>{a}</td><td>{c}</td><td><b>{t}</b></td></tr>' for a,c,t in fix)
+    lo,hi=band-1,band
+    return f"""<h2>Measurements that give {us}</h2>
+<p>You are likely to measure as a {us} with an underbust of about {lo} to {hi} inches ({round(lo*2.54)} to {round(hi*2.54)} cm) and a bust about {dd} inch{'es' if dd!=1 else ''} ({round(dd*2.54,1):g} cm) bigger than your {band} band, so around {band+dd} inches ({round((band+dd)*2.54)} cm). A bust half an inch either side usually still fits {us}; more than that, check the cup above or below.</p>
+<h2>{us} sister size chart</h2>
+<p>Every size in this table holds about the same cup volume as {us}. Only the band changes.</p>
+<div class="tbl"><table class="chart"><thead><tr><th>US</th><th>UK</th><th>EU</th><th>AU</th><th>Band fit</th></tr></thead><tbody>{rows}</tbody></table></div>
+<h2>{us} doesn't fit? What to try next</h2>
+<div class="tbl"><table class="chart"><thead><tr><th>Problem</th><th>Cause</th><th>Try</th></tr></thead><tbody>{fixrows}</tbody></table></div>
+<p>More fit problems are explained in <a href="{{P}}blog/signs-you-wear-wrong-bra-size.html">signs you are wearing the wrong bra size</a>.</p>"""
 
 def build_sizes():
     for u in UNDERS:
@@ -41,6 +68,7 @@ def build_sizes():
 <div class="tbl"><table class="vv-ctable"><thead><tr><th>System</th><th>Size</th></tr></thead><tbody>{conv}</tbody></table></div>
 <h2>Sister sizes of {us}</h2>
 <p>{('If '+us+' feels loose in the band, try <b>'+sis[0]+'</b>. If the band feels tight but the cups fit, try <b>'+sis[-1]+'</b>.') if sis else 'Specialist brands carry the widest range at this size.'}</p>
+{extra_sections(u,b,band,dd,us)}
 <h2>Which bra styles suit {us}?</h2>
 <p>{style_note(band,d,us)}</p>
 <h2>Check the fit</h2>
@@ -56,4 +84,4 @@ def build_sizes():
         links=''.join(f'<a href="{{P}}{slug(u,u+d)}"><b>{size("US",u,d)}</b> · {u}" underbust, {u+d}" bust</a>' for d in DIFFS)
         groups+=f'<h2>{u} inch underbust ({round(u*2.54)} cm)</h2><div class="vv-sizes">{links}</div>'
     body = hero("Bra size by measurements","Bra Size by Underbust and Bust Measurements","Find your exact underbust and bust measurements below to see your bra size, how it is calculated, its sister sizes and international sizes.") + f'<div class="prose">{groups}<p>Measurements in between? Use the <a href="{{P}}index.html">bra size calculator</a>.</p></div>'
-    page("sizes/index.html","Bra Size by Underbust and Bust Measurements (Inches) | VelVora Intimates","Look up your bra size by underbust and bust measurements: 60 common combinations from 30 to 40 inch underbust, with US, UK, EU and AU sizes.",body,None,[],0.7)
+    page("sizes/index.html","Bra Size by Underbust and Bust Measurements (Inches) | VelVora Intimates","Look up your bra size by underbust and bust measurements: 60 common combinations from 30 to 40 inch underbust, with US, UK, EU and AU sizes.",body,None,[{"@context":"https://schema.org","@type":"ItemList","name":"Bra size by underbust and bust measurements","itemListElement":[{"@type":"ListItem","position":i+1,"url":clean(slug(u,u+d)),"name":f"{u} underbust {u+d} bust: {size('US',u,d)}"} for i,(u,d) in enumerate((u,d) for u in UNDERS for d in DIFFS)]}],0.7)

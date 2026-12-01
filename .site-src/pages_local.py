@@ -77,7 +77,7 @@ GUIDES = [
 <p>Bodies change quickly during the teen years. Measure every three to six months, or whenever the bra feels tight or the cups look too full.</p>""",
   faqs=[("What size is a training bra?","Training bras are usually sold by age or as XS, S and M, or as AA and A cups with bands from 28 to 32."),("When should a girl get her first bra?","There is no set age. A good time is when she feels she wants more coverage or comfort, often when breasts begin to develop.")]),
  dict(slug="plus-size-bra-size-calculator", title="Plus Size Bra Size Calculator: Bands 38 to 52, Cups D and Up",
-  h1="Plus Size Bra Size Calculator", lede="Find your plus size bra size with bands from 38 to 52 and cups well past DD, shown in US, UK, EU and Australian sizing.",
+  h1="Plus Size Bra Size Calculator", lede="Find your plus size bra size with bands from 38 to 52 and cups well past DD, shown in US, UK, EU and Australian sizing, plus fit tips for fuller busts.",
   body="""<h2 style="margin-top:0">Plus size fitting tips</h2>
 <ul><li><b>Band first:</b> most support comes from the band. Choose a band that sits level and firm on the loosest hook.</li><li><b>Fuller cups are normal:</b> a large bust usually means a cup well above D. A 40G is not unusual, so don't size up the band to fit the cup.</li><li><b>Wider straps and side support:</b> look for three- or four-hook bands, padded straps and side panels.</li><li><b>Full coverage or minimizer</b> styles help keep shape smooth under shirts.</li></ul>
 <h3>UK sizing is your friend</h3>

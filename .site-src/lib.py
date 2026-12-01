@@ -37,7 +37,7 @@ def nav(pre, cur):
 <nav class="vv-links" aria-label="Main">{links}</nav></div></header>'''
 
 FOOTCOLS = [
- ("Tools",[("index.html","Bra Size Calculator"),("bra-size-chart.html","Bra Size Chart"),("bra-size-converter.html","Bra Size Converter"),("sister-size-calculator.html","Sister Size Calculator"),("sizes/index.html","Bra Size by Measurements")]),
+ ("Tools",[("index.html","Bra Size Calculator"),("bra-size-chart.html","Bra Size Chart"),("bra-size-converter.html","Bra Size Converter"),("sister-size-calculator.html","Sister Size Calculator"),("sizes/index.html","Bra Size by Measurements"),("about.html","About & Sizing Method")]),
  ("By country",[("bra-size-calculator-uk.html","UK Bra Size Calculator"),("bra-size-calculator-india.html","India Bra Size Calculator"),("bra-size-calculator-australia.html","Australia Bra Size Calculator"),("bra-size-calculator-pakistan.html","Pakistan Bra Size Calculator")]),
  ("Guides",[("sports-bra-size-calculator.html","Sports Bra Size"),("nursing-bra-size-calculator.html","Nursing Bra Size"),("first-bra-size-calculator.html","First Bra Size for Teens"),("plus-size-bra-size-calculator.html","Plus Size Bra Size"),("bra-size-without-measuring-tape.html","Measure Without a Tape")]),
  ("Blog",[("blog/how-to-measure-bra-size.html","How to Measure Bra Size"),("blog/what-is-sister-size.html","What Is a Sister Size?"),("blog/bust-size-vs-band-size.html","Bust vs Band Size"),("blog/why-does-my-bra-band-ride-up.html","Why Your Band Rides Up"),("blog/signs-you-wear-wrong-bra-size.html","Signs of the Wrong Size"),("blog/bra-types-every-girl-should-know-2027.html","Bra Types Guide 2027")]),
@@ -104,10 +104,21 @@ def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="we
     stem = path.split('/')[-1][:-5] if path.endswith('.html') else ''
     if image=='home' and stem in IMG: image = stem
     og_img = f'{DOMAIN}/assets/img/{IMG_FILE.get(image,image)}.webp'
+    from extra import ANSWER, EXTRA
+    if path in ANSWER:
+        qa = f'<div class="vv-qa"><p><b>Quick answer:</b> {ANSWER[path]}</p></div>'
+        if '<article class="prose">' in body: body = body.replace('<article class="prose">', '<article class="prose">'+qa, 1)
+        elif '<!--/hero-->' in body: body = body.replace('<!--/hero-->', '<!--/hero--><div class="prose">'+qa+'</div>', 1)
+    if path in EXTRA:
+        x = EXTRA[path]
+        if '<div class="cta">' in body: body = body.replace('<div class="cta">', x+'<div class="cta">', 1)
+        elif '<section class="vv-faq">' in body: body = body.replace('<section class="vv-faq">', '<div class="prose">'+x+'</div><section class="vv-faq">', 1)
+        else: body += '<div class="prose">'+x+'</div>'
     if '<!--/hero-->' in body:
         fig = f'<figure class="post-img">{img_tag(stem,"{P}",eager=True)}</figure>' if (stem in IMG and 'class="post-img"' not in body and stem!='index') else ''
         body = body.replace('<!--/hero-->', fig, 1)
 
+    desc = DESC.get(path, desc)
     title = TITLE.get(path, title)
     # SEO: keep titles under 60 characters (drop brand suffix when it would be cut off in results)
     if len(title)>60 and ' | ' in title: title = title.rsplit(' | ',1)[0]
@@ -156,7 +167,7 @@ def faq_schema(faqs):
     strip = lambda t: re.sub('<[^>]+>','',t)
     return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":strip(q),"acceptedAnswer":{"@type":"Answer","text":strip(a)}} for q,a in faqs]}
 def article_schema(path,title,desc):
-    d={"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,"mainEntityOfPage":clean(path),"author":{"@type":"Organization","name":BRAND},"publisher":{"@type":"Organization","name":BRAND},"datePublished":"2026-12-01","dateModified":"2026-12-01"}
+    d={"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,"mainEntityOfPage":clean(path),"author":{"@type":"Organization","name":BRAND,"url":DOMAIN+"/about"},"publisher":{"@type":"Organization","name":BRAND},"datePublished":"2026-12-01","dateModified":"2026-12-01"}
     k=path.split('/')[-1][:-5]
     if k in IMG: d["image"]=f"{DOMAIN}/assets/img/{IMG_FILE.get(k,k)}.webp"
     return d
@@ -210,4 +221,12 @@ TITLE = {
  "nursing-bra-size-calculator.html": "Nursing Bra Size Calculator: During & After Pregnancy",
  "sports-bra-size-calculator.html": "Sports Bra Size Calculator: Find Your Size (S, M, L)",
  "blog/bra-types-every-girl-should-know-2027.html": "Types of Bras: 14 Bra Styles Every Girl Should Know (2027)",
+}
+
+# meta description overrides (140-155 characters)
+DESC = {
+ "bra-size-calculator-australia.html": "Get your Australian and New Zealand bra size (bands 8, 10, 12, 14 and up) from your measurements, with US, UK and EU equivalents and an AU size chart.",
+ "bra-size-calculator-pakistan.html": "Find your correct bra size as sold in Pakistani shops and online stores: inch bands like 32, 34 and 36 with A to F cups, plus a size chart in inches and cm.",
+ "bra-size-without-measuring-tape.html": "No tape at home? Measure your bra size accurately with a string or phone charger cable and a ruler or A4 paper, then get your size from the free calculator.",
+ "sports-bra-size-calculator.html": "Calculate your bra size, then convert it to a sports bra size (XS, S, M, L, XL) and choose the right support level for running, gym, yoga and everyday wear.",
 }

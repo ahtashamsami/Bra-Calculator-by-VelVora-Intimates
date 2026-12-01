@@ -19,7 +19,7 @@ def post(slug, title, desc, mins, lede, inner, faqs, art=("t-shirt","balconette"
 
 def build_blog():
     post("how-to-measure-bra-size","How to Measure Bra Size at Home (Inches & CM)",
-     "Learn how to measure your bra size at home in inches or cm: how to measure underbust and bust, calculate band and cup size, with worked examples.",6,
+     "Learn how to measure your bra size at home in inches or cm: how to measure underbust and bust, calculate band and cup size, with worked examples.",9,
      "All you need is a soft measuring tape and two minutes. Here is exactly how to measure your band and bust, and how to turn the numbers into a bra size.",
      """<h2>What you need</h2><ul><li>A soft measuring tape (or a string and ruler, see <a href="{P}bra-size-without-measuring-tape.html">measuring without a tape</a>)</li><li>A mirror</li><li>No bra, or a non-padded bra</li></ul>
 <h2>Step 1: Measure your underbust (band)</h2><p>Wrap the tape around your ribcage directly under your bust, where a bra band sits. Keep it level all the way round, pull it snug and breathe out. Note the number in inches or centimetres.</p>
@@ -79,7 +79,7 @@ def build_blog():
     for slug_,title,desc,mins,art in reversed(POSTS):
         cards+=f'<a class="card" href="{{P}}blog/{slug_}.html"><div class="photo">{img_tag(slug_,"{P}",sizes="(max-width: 700px) 100vw, 400px")}</div><div class="body"><p class="kicker" style="margin:0">{mins} min read</p><h2>{title}</h2><p>{desc}</p><span class="more">Read more &rarr;</span></div></a>'
     body = hero(BRAND,"The VelVora Blog","Bra fit advice, measuring guides and style tips to help you feel comfortable and confident every day.") + f'<figure class="post-img">{img_tag("home","{P}",eager=True)}</figure>' + f'<div class="wrap"><div class="cards">{cards}</div></div>'
-    page("blog/index.html","Bra Fit & Sizing Blog | VelVora Intimates","Bra fit and sizing blog: how to measure bra size at home, sister sizes, bust vs band size, signs of a bad fit and a guide to 14 bra types.",body,"blog",[],0.6)
+    page("blog/index.html","Bra Fit & Sizing Blog | VelVora Intimates","Bra fit and sizing blog: how to measure bra size at home, sister sizes, bust vs band size, signs of a bad fit and a guide to 14 bra types.",body,"blog",[{"@context":"https://schema.org","@type":"Blog","name":"The VelVora Blog","url":clean("blog/index.html"),"publisher":{"@type":"Organization","name":BRAND},"blogPost":[{"@type":"BlogPosting","headline":t,"url":clean(f"blog/{s_}.html"),"description":d} for s_,t,d,m,a in reversed(POSTS)]}],0.6)
 
 def build_types_post():
     slug="bra-types-every-girl-should-know-2027"
