@@ -143,7 +143,9 @@ def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="we
         crumb_html = ''
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schema)
     doc = f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="UTF-8">
+{GTM_HEAD}
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
@@ -152,7 +154,9 @@ def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="we
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og_img}">
 <link rel="icon" type="image/png" href="{pre}favicon.png"><link rel="apple-touch-icon" href="{pre}favicon.png">
 <link rel="stylesheet" href="{pre}assets/site.css">{ld}</head>
-<body>{nav(pre,cur)}{crumb_html}
+<body>
+{GTM_BODY}
+{nav(pre,cur)}{crumb_html}
 {body.replace("{P}",pre)}
 {footer(pre)}
 <script src="{pre}assets/calc.js" defer></script>
@@ -162,6 +166,26 @@ def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="we
     full = os.path.join(OUT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full,'w').write(doc)
     PAGES.append((url, priority))
+
+GTM_ID = "GTM-T9LSM3P5"
+# Google Consent Mode v2 defaults (set BEFORE GTM loads): everything denied until the visitor
+# clicks "Accept" on the cookie banner; assets/consent.js then grants analytics_storage only.
+# Ads signals stay denied (the site runs no ads). Followed by the official GTM head snippet.
+GTM_HEAD = (
+ "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+ "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});"
+ "try{var c=JSON.parse(localStorage.getItem('vv_consent')||'null');if(c&&c.v===1&&c.analytics&&Date.now()-c.t<31536e6)gtag('consent','update',{analytics_storage:'granted'});}catch(e){}</script>\n"
+ "<!-- Google Tag Manager -->\n"
+ "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\n"
+ "new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\n"
+ "j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n"
+ "'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n"
+ "})(window,document,'script','dataLayer','"+GTM_ID+"');</script>\n"
+ "<!-- End Google Tag Manager -->")
+GTM_BODY = ('<!-- Google Tag Manager (noscript) -->\n'
+ '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id='+GTM_ID+'"\n'
+ 'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n'
+ '<!-- End Google Tag Manager (noscript) -->')
 
 def faq_html(faqs, title="Frequently asked questions"):
     return f'<section class="vv-faq"><h2>{title}</h2>' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faqs) + '</section>'
