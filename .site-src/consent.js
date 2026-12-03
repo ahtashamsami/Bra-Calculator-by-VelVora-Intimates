@@ -2,8 +2,11 @@
    - Shows an Accept / Reject banner until the visitor chooses (equal buttons, no pre-ticked boxes).
    - Saves the choice in localStorage "vv_consent" (strictly necessary) and asks again after 12 months.
    - Honours Global Privacy Control as a rejection.
-   - Non-essential scripts must be added as <script type="text/plain" data-consent="analytics" data-src="...">
-     (or inline body); they are only activated after "Accept". Nothing non-essential is on the site today.
+   - Google Tag Manager (GTM-T9LSM3P5) loads on every page with Google Consent Mode v2 set to "denied"
+     (see GTM_HEAD in .site-src/lib.py). "Accept" sends gtag('consent','update',{analytics_storage:'granted'});
+     "Reject" sends 'denied'. Ads signals always stay denied.
+   - Other non-essential scripts can be added as <script type="text/plain" data-consent="analytics" data-src="...">
+     (or inline body); they are only activated after "Accept".
    - Any element with [data-vv-cookie-settings] reopens the banner. */
 (function () {
   var KEY = 'vv_consent', MAX = 365 * 864e5, VER = 1;
@@ -29,8 +32,14 @@
   }
   var bar;
   function hide() { if (bar) { bar.hidden = true; } }
+  function gconsent(ok) {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'update', { analytics_storage: ok ? 'granted' : 'denied' });
+    window.dataLayer.push({ event: 'vv_consent_update', vv_analytics: ok ? 'granted' : 'denied' });
+  }
   function decide(ok) {
-    var c = save(ok); hide();
+    var c = save(ok); hide(); gconsent(!!ok);
     if (c.analytics) activate();
     try { document.dispatchEvent(new CustomEvent('vv:consent', { detail: c })); } catch (e) {}
   }
@@ -42,7 +51,7 @@
       bar.setAttribute('aria-live', 'polite');
       bar.setAttribute('aria-label', 'Cookie consent');
       bar.innerHTML = '<div class="vv-cookie-in"><p><b>Your privacy</b> We only use what is strictly necessary to run this site. ' +
-        'With your OK we may use optional cookies (such as anonymous analytics) in future. Your measurements never leave your device. ' +
+        'With your OK we also use Google Analytics cookies to count visits and see which pages help most. Your measurements never leave your device. ' +
         '<a href="/cookie-policy">Cookie Policy</a> &middot; <a href="/privacy-policy">Privacy Policy</a></p>' +
         '<div class="vv-cookie-btns"><button type="button" class="vv-cbtn" data-c="0">Reject</button>' +
         '<button type="button" class="vv-cbtn" data-c="1">Accept</button></div></div>';
