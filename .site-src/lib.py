@@ -29,7 +29,7 @@ def clean(path):
     if p.endswith('.html'): p = p[:-5]
     return DOMAIN + '/' + p
 
-NAV = [("index.html","Calculator","calc"),("bra-size-chart.html","Size Chart","chart"),("bra-size-converter.html","Converter","conv"),("sister-size-calculator.html","Sister Sizes","sister"),("blog/index.html","Blog","blog")]
+NAV = [("index.html","Calculator","calc"),("bra-size-chart.html","Size Chart","chart"),("bra-size-converter.html","Converter","conv"),("sister-size-calculator.html","Sister Sizes","sister"),("bra-type-scanner.html","Bra Scanner","scan"),("blog/index.html","Blog","blog")]
 def nav(pre, cur):
     links = ''.join(f'<a href="{pre}{h}"{" aria-current=\"page\"" if k==cur else ""}>{t}</a>' for h,t,k in NAV)
     return f'''<header class="vv-nav"><div class="vv-nav-in">

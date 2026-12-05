@@ -7,7 +7,7 @@ H=os.path.dirname(os.path.abspath(__file__))
 os.makedirs(lib.OUT+'/assets',exist_ok=True)
 shutil.copy(H+'/site.css',lib.OUT+'/assets/site.css'); shutil.copy(H+'/calc.js',lib.OUT+'/assets/calc.js'); shutil.copy(H+'/consent.js',lib.OUT+'/assets/consent.js')
 shutil.copytree(H+'/img',lib.OUT+'/assets/img',dirs_exist_ok=True)
-build_home(); build_chart(); build_converter(); build_sister(); build_about(); build_local(); build_sizes(); build_blog(); build_legal()
+build_home(); build_chart(); build_converter(); build_sister(); build_scanner(); build_about(); build_local(); build_sizes(); build_blog(); build_legal()
 # Custom 404 (Cloudflare Pages serves /404.html with a real 404 status). Not indexed, not in the sitemap.
 lib.page("404.html","Page Not Found | VelVora Intimates","This page could not be found. Use the bra size calculator or browse our sizing guides.",
  '<main class="wrap vv-404"><h1>Sorry, this page could not be found</h1><p>The link may be old or mistyped. Try one of these instead:</p>'

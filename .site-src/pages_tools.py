@@ -106,3 +106,23 @@ def build_about():
     page("about.html", "About Us & Our Bra Sizing Method | VelVora Intimates", desc, body, None,
          [{"@context":"https://schema.org","@type":"AboutPage","name":"About VelVora Intimates","url":clean("about.html"),"description":desc,
            "publisher":{"@type":"Organization","name":BRAND,"url":DOMAIN+"/"}}], 0.5)
+
+def build_scanner():
+    body = hero("Free tool", "Bra Type Scanner: Identify Any Bra With Your Camera",
+        "Not sure what kind of bra you have? Point your phone camera at it and our scanner tells you the type, such as T-shirt, push-up, balconette or sports bra, with the features it spotted.") + '''<div class="wrap">
+<iframe class="vv-scan-frame" src="https://scan.velvoraintimates.com/?embed=1" title="VelVora bra type scanner" allow="camera" loading="lazy"></iframe>
+</div>
+<div class="prose">
+<h2>How to get a good result</h2>
+<ol><li>Lay the bra flat or hang it up, with the cups facing the camera.</li>
+<li>Use good light and keep the whole bra in the picture.</li>
+<li>If the result is unsure, turn the bra to show the straps, band or closure, then scan again.</li></ol>
+<h2>What it can recognise</h2>
+<p>T-shirt, padded, push-up, non-padded, underwire, wire-free, sports, bralette, strapless, balconette, plunge, minimizer, full-coverage, nursing and front-open bras, plus common panty styles, shapewear and nightwear.</p>
+<h2>Privacy</h2>
+<p>Your photo is sent to our AI only to identify the garment type and is not saved by us. Scan the garment on its own, not while wearing it. Read our <a href="{P}privacy-policy.html">Privacy Policy</a>.</p>
+<p>Once you know the type, use the <a href="{P}index.html">bra size calculator</a> to find your size.</p>
+</div>''' + related([("index.html","Bra size calculator"),("blog/bra-types-every-girl-should-know-2027.html","Bra types every girl should know"),("bra-size-chart.html","Bra size chart")])
+    desc = "Free bra type scanner: point your camera at a bra and instantly see whether it is a T-shirt, push-up, balconette, sports bra or another type."
+    page("bra-type-scanner.html", "Bra Type Scanner: Identify Your Bra Type With Your Camera | VelVora Intimates", desc, body, "scan",
+         [app_schema("bra-type-scanner.html","Bra Type Scanner",desc), crumbs([("Home","index.html"),("Bra Type Scanner","bra-type-scanner.html")])], 0.7)
