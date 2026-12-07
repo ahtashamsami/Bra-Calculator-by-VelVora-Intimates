@@ -1,4 +1,5 @@
 from lib import *
+from size_unique import unique_sections
 UNDERS = list(range(30,42,2))
 DIFFS = list(range(1,11))
 CUPNOTE = {1:"an A cup, a small cup that suits a petite bust",2:"a B cup",3:"a C cup",4:"a D cup",5:"a DD cup (E in EU sizing)",
@@ -59,6 +60,7 @@ def build_sizes():
             faqs=[(f"What bra size is {u} underbust {b} bust?",f"A {u} inch underbust and {b} inch bust is a {usuk}, {size('EU',band,dd)} in EU sizing and {size('AU',band,dd)} in Australia."),
                   (f"What are the sister sizes of {us}?",f"The sister sizes of {us} are {' and '.join(sis)}. They hold the same cup volume on a different band." if sis else f"{us} is at the edge of standard size ranges; check specialist brands."),
                   (f"What is {us} in cm?",f"{us} fits an underbust of about {round(u*2.54)} cm and a bust of about {round(b*2.54)} cm. In EU sizing it is {size('EU',band,dd)}.")]
+            uhtml,ufaqs=unique_sections(u,b,band,dd,us); faqs+=ufaqs
             body = f'''<main><div class="prose">
 <h1 style="font-size:clamp(28px,4.5vw,44px);color:var(--wine);margin-top:20px">What Bra Size Is {u} Underbust {b} Bust?</h1>
 <div class="answer"><div class="big">{us}</div><p>A {u}" underbust ({round(u*2.54)} cm) and a {b}" bust ({round(b*2.54)} cm) is a {usukb}, <b>{size('EU',band,dd)}</b> in EU and <b>{size('AU',band,dd)}</b> in Australia.</p></div>
@@ -69,6 +71,7 @@ def build_sizes():
 <h2>Sister sizes of {us}</h2>
 <p>{('If '+us+' feels loose in the band, try <b>'+sis[0]+'</b>. If the band feels tight but the cups fit, try <b>'+sis[-1]+'</b>.') if sis else 'Specialist brands carry the widest range at this size.'}</p>
 {extra_sections(u,b,band,dd,us)}
+{uhtml}
 <h2>Which bra styles suit {us}?</h2>
 <p>{style_note(band,d,us)}</p>
 <h2>Check the fit</h2>
