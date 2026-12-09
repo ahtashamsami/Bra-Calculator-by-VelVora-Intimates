@@ -2,14 +2,22 @@
 # Each targets the main local search keywords (see KW) and links to the others with hreflang (lib.LANG_PAGES).
 import json, os, re
 from lib import *
+import lib
+from i18n_content import L
 
 T = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n.json')))
 
-def tr_widget(lang, primary='EU'):
-    """Calculator widget with its labels already in `lang` (so search engines see the translated text)."""
-    w = calc_widget(primary)
+def tr_html(lang, w):
+    """Put `lang` text into every data-t element, so search engines see translated labels."""
     t = T[lang]
-    w = re.sub(r'(<(\w+)[^>]*?data-t="(\w+)"[^>]*>)[^<]*(</\2>)', lambda m: m.group(1) + t[m.group(3)] + m.group(4), w)
+    w = re.sub(r'(<(\w+)[^>]*?data-t="(\w+)"(?: data-arg="([^"]*)")?[^>]*>)[^<]*(</\2>)',
+               lambda m: m.group(1) + t[m.group(3)].replace('{c}', m.group(4) or '') + m.group(5), w)
+    w = w.replace('<option value="EU">', '<option value="EU" selected>')   # European visitors: EU sizes first
+    return w.replace('>India / Pakistan<', '>' + t['inpk'] + '<')
+
+def tr_widget(lang, primary='EU'):
+    t = T[lang]
+    w = tr_html(lang, calc_widget(primary))
     w = w.replace('placeholder="e.g. ', f'placeholder="{t["eg"]} ')
     w = w.replace('>Your bra size<', '>' + t['sizeOf'].replace('{s}', 'EU') + '<')
     return w.replace('aria-label="Measurement unit"', f'aria-label="{t["in"]} / {t["cm"]}"')
@@ -141,16 +149,88 @@ P = {
         ("Är storleken samma hos alla märken?","Inte alltid. Se resultatet som en startpunkt och prova även dina systerstorlekar, eftersom märken och modeller sitter olika.")]),
 }
 
+NAMES = [("en","English"),("es","Español"),("fr","Français"),("de","Deutsch"),("it","Italiano"),("pt","Português"),("nl","Nederlands"),("pl","Polski"),("sv","Svenska")]
+EN_PATH = {"calc":"index.html","chart":"bra-size-chart.html","conv":"bra-size-converter.html","sister":"sister-size-calculator.html","measure":"blog/how-to-measure-bra-size.html"}
+def lpath(lang, key):
+    if lang == "en": return EN_PATH[key]
+    return f"{lang}/index.html" if key == "calc" else f"{lang}/{L[lang]['slugs'][key]}.html"
+
+def lang_links(lang, key):
+    return ('<nav class="vv-related" aria-label="Languages"><div>' +
+            ''.join(f'<a href="{{P}}{lpath(l,key)}" hreflang="{l}" lang="{l}">{n}</a>' for l, n in NAMES if l != lang) + '</div></nav>')
+
+def more(lang, key):
+    d = L[lang]; keys = [k for k in ("calc","chart","conv","sister","measure") if k != key]
+    names = dict(zip(("calc","chart","conv","sister","measure"), d["nav"]))
+    return f'<aside class="vv-related"><h2>{d["more"]}</h2><div>' + ''.join(f'<a href="{{P}}{lpath(lang,k)}">{names[k]} &rarr;</a>' for k in keys) + '</div></aside>'
+
+def cta(lang):
+    d = L[lang]
+    return f'<div class="cta"><div><h2>{d["cta"]}</h2></div><a class="btn" href="{{P}}{lpath(lang,"calc")}">{d["ctaBtn"]}</a></div>'
+
+# hreflang groups + translated navigation: set at import time, before the English pages are built
+for _key in EN_PATH:
+    if _key != "calc": lib.HREFLANG_GROUPS.append({l: lpath(l, _key) for l, _ in NAMES})
+for _l in L:
+    lib.NAV_LANG[_l] = [(lpath(_l,k), L[_l]["nav"][i], k) for i, k in enumerate(("calc","chart","conv","sister","measure"))] + [("index.html","English","en")]
+
 def build_i18n():
+
     for lang, d in P.items():
         path = f"{lang}/index.html"
         steps = ''.join(f'<li>{s}</li>' for s in d["steps"])
-        others = ''.join(f'<a href="{{P}}{LANG_PAGES[l]}" hreflang="{l}" lang="{l}">{n}</a>' for l, n in
-                            [("en","English"),("es","Español"),("fr","Français"),("de","Deutsch"),("it","Italiano"),("pt","Português"),("nl","Nederlands"),("pl","Polski"),("sv","Svenska")] if l != lang)
         body = (hero(d["kicker"], d["h1"], d["lede"]) +
                 f'<main><section class="vv-calc"><div class="vv-grid">{tr_widget(lang)}'
                 f'<div class="vv-pane"><h2>{d["how"]}</h2><ol class="vv-steps">{steps}</ol></div></div></section>'
-                f'{faq_html(d["faqs"], d["faqh"])}'
-                f'<nav class="vv-related" aria-label="Languages"><div>{others}</div></nav></main>')
+                f'{faq_html(d["faqs"], d["faqh"])}{more(lang,"calc")}{lang_links(lang,"calc")}</main>')
         page(path, d["title"], d["desc"], body, "calc",
              [app_schema(path, d["h1"], d["desc"]) | {"inLanguage": lang}, faq_schema(d["faqs"])], 0.8, lang=lang)
+
+    for lang, d in L.items():
+        th = d["th"]; f = d["faqh"]
+        # ---- size chart ----
+        c = d["chart"]
+        band_rows = ''.join(f'<tr><td>{round((b-1)*2.54)}–{round(b*2.54)} cm / {b-1}–{b}"</td><td>{band_out("EU",b)}</td><td>{b}</td><td>{b}</td><td>{band_out("AU",b)}</td></tr>' for b in range(28,54,2))
+        cup_rows = ''.join(f'<tr><td>{round(x*2.54,1):g} cm / {x}"</td><td>{CUPS["EU"][x]}</td><td>{CUPS["US"][x]}</td><td>{CUPS["UK"][x]}</td></tr>' for x in range(0,14))
+        body = hero(d["nav"][1], c["h1"], c["lede"]) + f'''<div class="prose">
+<h2>{c["bandH"]}</h2><p>{c["bandP"]}</p>
+<div class="tbl"><table class="chart"><thead><tr><th>{th["under"]}</th><th>EU</th><th>US</th><th>UK</th><th>AU / NZ</th></tr></thead><tbody>{band_rows}</tbody></table></div>
+<h2>{c["cupH"]}</h2><p>{c["cupP"]}</p>
+<div class="tbl"><table class="chart"><thead><tr><th>{th["diff"]}</th><th>EU</th><th>US</th><th>UK / AU</th></tr></thead><tbody>{cup_rows}</tbody></table></div>
+{cta(lang)}</div>{faq_html(c["faqs"], f)}{more(lang,"chart")}{lang_links(lang,"chart")}'''
+        p_ = lpath(lang,"chart")
+        page(p_, c["title"], c["desc"], body, "chart", [faq_schema(c["faqs"])], 0.7, lang=lang)
+
+        # ---- converter ----
+        c = d["conv"]
+        hdr = '<tr>' + ''.join(f'<th>{SHORT[x]}</th>' for x in ("EU","US","UK","AU")) + '</tr>'
+        rows = ''.join('<tr>' + ''.join(f'<td>{size(x,34,dd)}</td>' for x in ("EU","US","UK","AU")) + '</tr>' for dd in range(1,8))
+        body = hero(d["nav"][2], c["h1"], c["lede"]) + f'''<div class="grid2">{tr_html(lang, picker_html("convert", c["wTitle"], c["wSub"]))}
+<div class="prose" style="padding:0"><h2 style="margin-top:0">{c["howH"]}</h2><ul>{''.join(f"<li>{x}</li>" for x in c["bullets"])}</ul>
+<div class="tbl"><table class="chart"><thead>{hdr}</thead><tbody>{rows}</tbody></table></div></div></div>
+{faq_html(c["faqs"], f)}{more(lang,"conv")}{lang_links(lang,"conv")}'''
+        p_ = lpath(lang,"conv")
+        page(p_, c["title"], c["desc"], body, "conv", [app_schema(p_, c["h1"], c["desc"]) | {"inLanguage": lang}, faq_schema(c["faqs"])], 0.7, lang=lang)
+
+        # ---- sister sizes ----
+        c = d["sister"]
+        rows = ''.join('<tr>' + ''.join(f'<td>{size("EU",b,dd) or "–"}</td>' for b,dd in ((base-4,i+2),(base-2,i+1),(base,i),(base+2,i-1),(base+4,i-2))) + '</tr>' for base,i in ((34,1),(34,2),(34,3),(34,4),(34,5),(36,3),(36,4),(38,4)))
+        body = hero(d["nav"][3], c["h1"], c["lede"]) + f'''<div class="grid2">{tr_html(lang, picker_html("sister", c["wTitle"], c["wSub"]))}
+<div class="prose" style="padding:0"><h2 style="margin-top:0">{c["chartH"]}</h2><p>{c["chartP"]}</p>
+<div class="tbl"><table class="chart"><thead><tr><th>{th["m2"]}</th><th>{th["m1"]}</th><th>{th["yours"]}</th><th>{th["p1"]}</th><th>{th["p2"]}</th></tr></thead><tbody>{rows}</tbody></table></div></div></div>
+{faq_html(c["faqs"], f)}{more(lang,"sister")}{lang_links(lang,"sister")}'''
+        p_ = lpath(lang,"sister")
+        page(p_, c["title"], c["desc"], body, "sister", [app_schema(p_, c["h1"], c["desc"]) | {"inLanguage": lang}, faq_schema(c["faqs"])], 0.7, lang=lang)
+
+        # ---- how to measure ----
+        c = d["measure"]
+        cup_rows = ''.join(f'<tr><td>{round(x*2.54,1):g} cm</td><td>{CUPS["EU"][x]}</td></tr>' for x in range(0,8))
+        body = hero(d["nav"][4], c["h1"], c["lede"]) + f'''<article class="prose">
+<h2>{c["needH"]}</h2><ul>{''.join(f"<li>{x}</li>" for x in c["need"])}</ul>
+{''.join(f"<h2>{h}</h2><p>{t_}</p>" for h,t_ in c["steps"])}
+<div class="tbl"><table class="chart"><thead><tr><th>{th["diff"]}</th><th>EU</th></tr></thead><tbody>{cup_rows}</tbody></table></div>
+<h2>{c["tipsH"]}</h2><ul>{''.join(f"<li>{x}</li>" for x in c["tips"])}</ul>
+{cta(lang)}</article>{faq_html(c["faqs"], f)}{more(lang,"measure")}{lang_links(lang,"measure")}'''
+        p_ = lpath(lang,"measure")
+        page(p_, c["title"], c["desc"], body, "measure",
+             [{"@context":"https://schema.org","@type":"HowTo","name":c["h1"],"inLanguage":lang,"step":[{"@type":"HowToStep","name":h,"text":t_} for h,t_ in c["steps"]]}, faq_schema(c["faqs"])], 0.7, "article", lang=lang)

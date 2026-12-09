@@ -83,9 +83,13 @@
     detectCountry(function (cc) {
       home = langForCountry(cc);
       var want = saved && T[saved] ? saved : home;
+      if (!document.querySelector('[data-vv="calc"]')) want = 'en'; /* no language button on this page: keep English, offer the translated page instead */
       if (want !== 'en' && !saved && /^\/(index(\.html)?)?$/.test(location.pathname)) { location.replace('/' + want + '/'); return; }
       setLang(want, false);
     });
+  }
+  function trStatic(root) {
+    root.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
   }
   function $(r, s) { return r.querySelector(s); }
 
@@ -176,21 +180,33 @@
     var out = $(root, '.vv-out'), get;
     function run() {
       var v = get();
-      out.innerHTML = '<table class="vv-ctable"><thead><tr><th>System</th><th>Size</th></tr></thead><tbody>' +
-        SYS.map(function (s) { return '<tr' + (s === v.sys ? ' class="on"' : '') + '><td>' + LABEL[s] + '</td><td>' + (label(s, v.band, v.d) || '–') + '</td></tr>'; }).join('') + '</tbody></table>';
+      out.innerHTML = '<table class="vv-ctable"><thead><tr><th>' + t('cSys') + '</th><th>' + t('cSize') + '</th></tr></thead><tbody>' +
+        SYS.map(function (s) { return '<tr' + (s === v.sys ? ' class="on"' : '') + '><td>' + sysName(s) + '</td><td>' + (label(s, v.band, v.d) || '–') + '</td></tr>'; }).join('') + '</tbody></table>';
     }
-    get = picker(root, run); run();
+    get = picker(root, run); run(); LANG_HOOKS.push(function () { trStatic(root); run(); }); trStatic(root);
   });
 
   document.querySelectorAll('[data-vv="sister"]').forEach(function (root) {
     var out = $(root, '.vv-out'), get;
     function run() {
-      var v = get(), list = [[-4, 2, 'Two bands smaller'], [-2, 1, 'One band smaller'], [0, 0, 'Your size'], [2, -1, 'One band larger'], [4, -2, 'Two bands larger']];
+      var v = get(), list = [[-4, 2, t('s2s')], [-2, 1, t('s1s')], [0, 0, t('sYour')], [2, -1, t('s1l')], [4, -2, t('s2l')]];
       out.innerHTML = '<div class="vv-sis">' + list.map(function (l) {
         var t = label(v.sys, v.band + l[0], v.d + l[1]);
         return '<div class="vv-sis-i' + (l[0] === 0 ? ' on' : '') + '"><b>' + (t || '–') + '</b><span>' + l[2] + '</span></div>';
-      }).join('') + '</div><p class="vv-note">Same cup volume, different band. Go a band smaller if the band rides up, a band larger if it digs in.</p>';
+      }).join('') + '</div><p class="vv-note">' + t('sisNote') + '</p>';
     }
-    get = picker(root, run); run();
+    get = picker(root, run); run(); LANG_HOOKS.push(function () { trStatic(root); run(); }); trStatic(root);
   });
+
+  /* English pages: offer (never force) the translated version to visitors from a matching country */
+  function offerPage() {
+    if (PAGE_LANG !== 'en' || home === 'en' || saved === 'en') return;
+    var alt = document.querySelector('link[rel="alternate"][hreflang="' + home + '"]');
+    if (!alt || document.querySelector('.vv-lang-offer')) return;
+    var a = document.createElement('a'); a.className = 'vv-lang-offer'; a.lang = home;
+    a.href = alt.getAttribute('href').replace(/^https?:\/\/[^/]+/, '');
+    a.textContent = (T[home] || T.en).viewIn + ' \u2192';
+    var hdr = document.querySelector('.vv-nav'); if (hdr) hdr.insertAdjacentElement('afterend', a);
+  }
+  LANG_HOOKS.push(offerPage);
 })();

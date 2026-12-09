@@ -30,10 +30,11 @@ def clean(path):
     return DOMAIN + '/' + p
 
 NAV = [("index.html","Calculator","calc"),("bra-size-chart.html","Size Chart","chart"),("bra-size-converter.html","Converter","conv"),("sister-size-calculator.html","Sister Sizes","sister"),("bra-type-scanner.html","Bra Scanner","scan"),("blog/index.html","Blog","blog")]
-def nav(pre, cur):
-    links = ''.join(f'<a href="{pre}{h}"{" aria-current=\"page\"" if k==cur else ""}>{t}</a>' for h,t,k in NAV)
+def nav(pre, cur, lang='en'):
+    items = NAV_LANG.get(lang, NAV)
+    links = ''.join(f'<a href="{pre}{h}"{" aria-current=\"page\"" if k==cur else ""}>{t}</a>' for h,t,k in items)
     return f'''<header class="vv-nav"><div class="vv-nav-in">
-<a class="vv-brand" href="{pre}index.html"><img src="{pre}favicon.png" alt="" width="36" height="36"><span>{BRAND}</span></a>
+<a class="vv-brand" href="{pre}{LANG_PAGES.get(lang,"index.html")}"><img src="{pre}favicon.png" alt="" width="36" height="36"><span>{BRAND}</span></a>
 <nav class="vv-links" aria-label="Main">{links}</nav></div></header>'''
 
 FOOTCOLS = [
@@ -102,9 +103,12 @@ def img_tag(key, pre, cls="", eager=False, sizes="(max-width: 980px) 100vw, 960p
 
 # Translated calculator pages (one per language) linked to each other and to the English homepage with hreflang
 LANG_PAGES = {"en":"index.html","es":"es/index.html","fr":"fr/index.html","de":"de/index.html","it":"it/index.html","pt":"pt/index.html","nl":"nl/index.html","pl":"pl/index.html","sv":"sv/index.html"}
+HREFLANG_GROUPS = [LANG_PAGES]   # pages_i18n adds one group per translated page: {lang: path}
 def hreflang(path):
-    if path not in LANG_PAGES.values(): return ''
-    return ''.join(f'<link rel="alternate" hreflang="{l}" href="{clean(p)}">' for l,p in LANG_PAGES.items()) + f'<link rel="alternate" hreflang="x-default" href="{clean("index.html")}">'
+    g = next((g for g in HREFLANG_GROUPS if path in g.values()), None)
+    if not g: return ''
+    return ''.join(f'<link rel="alternate" hreflang="{l}" href="{clean(p)}">' for l,p in g.items()) + f'<link rel="alternate" hreflang="x-default" href="{clean(g["en"])}">'
+NAV_LANG = {}   # lang -> list of (path,label,key) for translated navigation, filled by pages_i18n
 
 def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="website", image="home", lang="en"):
     pre = '../'*path.count('/')
@@ -162,7 +166,7 @@ def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="we
 <link rel="stylesheet" href="{pre}assets/site.css">{ld}</head>
 <body>
 {GTM_BODY}
-{nav(pre,cur)}{crumb_html}
+{nav(pre,cur,lang)}{crumb_html}
 {body.replace("{P}",pre)}
 {footer(pre)}
 <script src="{pre}assets/calc.js" defer></script>
@@ -226,7 +230,7 @@ def calc_widget(primary='US', heading='Find your size', sub='Measure without pad
 def picker_html(kind, title, sub):
     opts=''.join(f'<option value="{s}">{LABEL[s]}</option>' for s in SYS)
     return f'''<div class="vv-pane vv-tool" data-vv="{kind}"><h2>{title}</h2><p class="vv-sub">{sub}</p>
-<div class="vv-pick"><label>Sizing system<select class="vv-sys">{opts}</select></label><label>Band<select class="vv-band"></select></label><label>Cup<select class="vv-cup"></select></label></div>
+<div class="vv-pick"><label><span data-t="pSys">Sizing system</span><select class="vv-sys">{opts}</select></label><label><span data-t="pBand">Band</span><select class="vv-band"></select></label><label><span data-t="pCup">Cup</span><select class="vv-cup"></select></label></div>
 <div class="vv-out" aria-live="polite"></div></div>'''
 
 def hero(kicker, h1, lede, extra=''):

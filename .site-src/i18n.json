@@ -22,7 +22,19 @@
   "e3": "Your bust measurement should be larger than your underbust.",
   "e4": "Your size is outside our chart. Many specialist brands carry it, so check their own size guide.",
   "inpk": "India / Pakistan",
-  "note": "Shows your size in US, UK, EU, Australian and Indian/Pakistani sizing, plus sister sizes. Sizes vary between brands, so treat this as your starting point."
+  "note": "Shows your size in US, UK, EU, Australian and Indian/Pakistani sizing, plus sister sizes. Sizes vary between brands, so treat this as your starting point.",
+  "pSys": "Sizing system",
+  "pBand": "Band",
+  "pCup": "Cup",
+  "cSys": "System",
+  "cSize": "Size",
+  "s2s": "Two bands smaller",
+  "s1s": "One band smaller",
+  "sYour": "Your size",
+  "s1l": "One band larger",
+  "s2l": "Two bands larger",
+  "sisNote": "Same cup volume, different band. Go a band smaller if the band rides up, a band larger if it digs in.",
+  "viewIn": "View this page in English"
  },
  "es": {
   "lang": "Idioma",
@@ -47,7 +59,19 @@
   "e3": "La medida del pecho debe ser mayor que la del contorno bajo el pecho.",
   "e4": "Tu talla está fuera de nuestra tabla. Muchas marcas especializadas la tienen; consulta su propia guía de tallas.",
   "inpk": "India / Pakistán",
-  "note": "Muestra tu talla en los sistemas de EE. UU., Reino Unido, UE, Australia e India/Pakistán, además de las tallas hermanas. Las tallas varían entre marcas, así que tómala como punto de partida."
+  "note": "Muestra tu talla en los sistemas de EE. UU., Reino Unido, UE, Australia e India/Pakistán, además de las tallas hermanas. Las tallas varían entre marcas, así que tómala como punto de partida.",
+  "pSys": "Sistema de tallas",
+  "pBand": "Banda",
+  "pCup": "Copa",
+  "cSys": "Sistema",
+  "cSize": "Talla",
+  "s2s": "Dos bandas menos",
+  "s1s": "Una banda menos",
+  "sYour": "Tu talla",
+  "s1l": "Una banda más",
+  "s2l": "Dos bandas más",
+  "sisNote": "Mismo volumen de copa, distinta banda. Baja una banda si se te sube, sube una banda si aprieta.",
+  "viewIn": "Ver esta página en español"
  },
  "fr": {
   "lang": "Langue",
@@ -72,7 +96,19 @@
   "e3": "Le tour de poitrine doit être plus grand que le tour de dessous de poitrine.",
   "e4": "Votre taille dépasse notre tableau. De nombreuses marques spécialisées la proposent : consultez leur guide des tailles.",
   "inpk": "Inde / Pakistan",
-  "note": "Affiche votre taille en systèmes US, UK, UE, australien et indien/pakistanais, ainsi que les tailles sœurs. Les tailles varient selon les marques : c’est un point de départ."
+  "note": "Affiche votre taille en systèmes US, UK, UE, australien et indien/pakistanais, ainsi que les tailles sœurs. Les tailles varient selon les marques : c’est un point de départ.",
+  "pSys": "Système de tailles",
+  "pBand": "Tour de dos",
+  "pCup": "Bonnet",
+  "cSys": "Système",
+  "cSize": "Taille",
+  "s2s": "Deux tours de dos en moins",
+  "s1s": "Un tour de dos en moins",
+  "sYour": "Votre taille",
+  "s1l": "Un tour de dos en plus",
+  "s2l": "Deux tours de dos en plus",
+  "sisNote": "Même volume de bonnet, autre tour de dos. Prenez plus petit si la bande remonte, plus grand si elle serre.",
+  "viewIn": "Voir cette page en français"
  },
  "de": {
   "lang": "Sprache",
@@ -97,7 +133,19 @@
   "e3": "Der Brustumfang sollte größer sein als der Unterbrustumfang.",
   "e4": "Deine Größe liegt außerhalb unserer Tabelle. Viele Spezialmarken führen sie, prüfe deren Größentabelle.",
   "inpk": "Indien / Pakistan",
-  "note": "Zeigt deine Größe in US-, UK-, EU-, australischen und indisch/pakistanischen Größen sowie Schwestergrößen. Größen variieren je nach Marke, also nimm sie als Ausgangspunkt."
+  "note": "Zeigt deine Größe in US-, UK-, EU-, australischen und indisch/pakistanischen Größen sowie Schwestergrößen. Größen variieren je nach Marke, also nimm sie als Ausgangspunkt.",
+  "pSys": "Größensystem",
+  "pBand": "Unterband",
+  "pCup": "Körbchen",
+  "cSys": "System",
+  "cSize": "Größe",
+  "s2s": "Zwei Bänder kleiner",
+  "s1s": "Ein Band kleiner",
+  "sYour": "Deine Größe",
+  "s1l": "Ein Band größer",
+  "s2l": "Zwei Bänder größer",
+  "sisNote": "Gleiches Körbchenvolumen, anderes Unterband. Ein Band kleiner, wenn es hochrutscht, ein Band größer, wenn es einschneidet.",
+  "viewIn": "Diese Seite auf Deutsch ansehen"
  },
  "it": {
   "lang": "Lingua",
@@ -122,7 +170,19 @@
   "e3": "La circonferenza del seno deve essere maggiore del sottoseno.",
   "e4": "La tua taglia è fuori dalla nostra tabella. Molti marchi specializzati la offrono: controlla la loro guida alle taglie.",
   "inpk": "India / Pakistan",
-  "note": "Mostra la tua taglia nei sistemi USA, UK, UE, australiano e indiano/pakistano, più le taglie sorelle. Le taglie variano tra i marchi, quindi considerala un punto di partenza."
+  "note": "Mostra la tua taglia nei sistemi USA, UK, UE, australiano e indiano/pakistano, più le taglie sorelle. Le taglie variano tra i marchi, quindi considerala un punto di partenza.",
+  "pSys": "Sistema di taglie",
+  "pBand": "Fascia",
+  "pCup": "Coppa",
+  "cSys": "Sistema",
+  "cSize": "Taglia",
+  "s2s": "Due fasce in meno",
+  "s1s": "Una fascia in meno",
+  "sYour": "La tua taglia",
+  "s1l": "Una fascia in più",
+  "s2l": "Due fasce in più",
+  "sisNote": "Stesso volume di coppa, fascia diversa. Scendi di una fascia se sale, sali di una se stringe.",
+  "viewIn": "Vedi questa pagina in italiano"
  },
  "pt": {
   "lang": "Idioma",
@@ -147,7 +207,19 @@
   "e3": "A medida do busto deve ser maior do que a medida abaixo do busto.",
   "e4": "O seu tamanho está fora da nossa tabela. Muitas marcas especializadas têm-no; consulte o guia de tamanhos delas.",
   "inpk": "Índia / Paquistão",
-  "note": "Mostra o seu tamanho nos sistemas dos EUA, Reino Unido, UE, Austrália e Índia/Paquistão, além dos tamanhos irmãos. Os tamanhos variam entre marcas, por isso use-o como ponto de partida."
+  "note": "Mostra o seu tamanho nos sistemas dos EUA, Reino Unido, UE, Austrália e Índia/Paquistão, além dos tamanhos irmãos. Os tamanhos variam entre marcas, por isso use-o como ponto de partida.",
+  "pSys": "Sistema de tamanhos",
+  "pBand": "Faixa",
+  "pCup": "Bojo",
+  "cSys": "Sistema",
+  "cSize": "Tamanho",
+  "s2s": "Duas faixas abaixo",
+  "s1s": "Uma faixa abaixo",
+  "sYour": "O seu tamanho",
+  "s1l": "Uma faixa acima",
+  "s2l": "Duas faixas acima",
+  "sisNote": "Mesmo volume de bojo, faixa diferente. Desça uma faixa se ela sobe, suba uma se aperta.",
+  "viewIn": "Ver esta página em português"
  },
  "nl": {
   "lang": "Taal",
@@ -172,7 +244,19 @@
   "e3": "Je borstomvang moet groter zijn dan je onderborstomvang.",
   "e4": "Je maat valt buiten onze tabel. Veel gespecialiseerde merken hebben hem; bekijk hun eigen maattabel.",
   "inpk": "India / Pakistan",
-  "note": "Toont je maat in Amerikaanse, Britse, Europese, Australische en Indiase/Pakistaanse maten, plus zustermaten. Maten verschillen per merk, dus zie dit als startpunt."
+  "note": "Toont je maat in Amerikaanse, Britse, Europese, Australische en Indiase/Pakistaanse maten, plus zustermaten. Maten verschillen per merk, dus zie dit als startpunt.",
+  "pSys": "Maatsysteem",
+  "pBand": "Band",
+  "pCup": "Cup",
+  "cSys": "Systeem",
+  "cSize": "Maat",
+  "s2s": "Twee banden kleiner",
+  "s1s": "Eén band kleiner",
+  "sYour": "Jouw maat",
+  "s1l": "Eén band groter",
+  "s2l": "Twee banden groter",
+  "sisNote": "Zelfde cupvolume, andere band. Een band kleiner als hij omhoog kruipt, een band groter als hij knelt.",
+  "viewIn": "Bekijk deze pagina in het Nederlands"
  },
  "pl": {
   "lang": "Język",
@@ -197,7 +281,19 @@
   "e3": "Obwód biustu powinien być większy niż obwód pod biustem.",
   "e4": "Twój rozmiar wykracza poza naszą tabelę. Wiele specjalistycznych marek go oferuje, sprawdź ich tabelę rozmiarów.",
   "inpk": "Indie / Pakistan",
-  "note": "Pokazuje rozmiar w systemach USA, UK, UE, australijskim i indyjskim/pakistańskim oraz rozmiary siostrzane. Rozmiary różnią się między markami, więc traktuj wynik jako punkt wyjścia."
+  "note": "Pokazuje rozmiar w systemach USA, UK, UE, australijskim i indyjskim/pakistańskim oraz rozmiary siostrzane. Rozmiary różnią się między markami, więc traktuj wynik jako punkt wyjścia.",
+  "pSys": "System rozmiarów",
+  "pBand": "Obwód",
+  "pCup": "Miseczka",
+  "cSys": "System",
+  "cSize": "Rozmiar",
+  "s2s": "Dwa obwody mniej",
+  "s1s": "Jeden obwód mniej",
+  "sYour": "Twój rozmiar",
+  "s1l": "Jeden obwód więcej",
+  "s2l": "Dwa obwody więcej",
+  "sisNote": "Ta sama pojemność miseczki, inny obwód. Mniejszy obwód, gdy pas podjeżdża, większy, gdy uciska.",
+  "viewIn": "Zobacz tę stronę po polsku"
  },
  "sv": {
   "lang": "Språk",
@@ -222,6 +318,18 @@
   "e3": "Bystmåttet ska vara större än underbystmåttet.",
   "e4": "Din storlek ligger utanför vår tabell. Många specialmärken har den, så kolla deras storleksguide.",
   "inpk": "Indien / Pakistan",
-  "note": "Visar din storlek i amerikanska, brittiska, europeiska, australiska och indiska/pakistanska storlekar, plus systerstorlekar. Storlekar varierar mellan märken, så se det som en utgångspunkt."
+  "note": "Visar din storlek i amerikanska, brittiska, europeiska, australiska och indiska/pakistanska storlekar, plus systerstorlekar. Storlekar varierar mellan märken, så se det som en utgångspunkt.",
+  "pSys": "Storlekssystem",
+  "pBand": "Band",
+  "pCup": "Kupa",
+  "cSys": "System",
+  "cSize": "Storlek",
+  "s2s": "Två band mindre",
+  "s1s": "Ett band mindre",
+  "sYour": "Din storlek",
+  "s1l": "Ett band större",
+  "s2l": "Två band större",
+  "sisNote": "Samma kupvolym, annat band. Ett band mindre om det åker upp, ett band större om det skaver.",
+  "viewIn": "Visa sidan på svenska"
  }
 }

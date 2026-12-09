@@ -70,7 +70,7 @@ def build_converter():
     page("bra-size-converter.html","Bra Size Converter: US to UK, EU to US, AU & India | VelVora Intimates",desc,body,"conv",[app_schema("bra-size-converter.html","Bra Size Converter",desc),faq_schema(faqs)],0.9)
 
 def build_sister():
-    rows=''.join('<tr>'+''.join(f'<td>{size("US",b,d)}</td>' for b,d in ((base-4,i+2),(base-2,i+1),(base,i),(base+2,i-1),(base+4,i-2)))+'</tr>' for base,i in ((34,1),(34,2),(34,3),(34,4),(34,5),(36,3),(36,4),(38,4)))
+    rows=''.join('<tr>'+''.join(f'<td>{size("US",b,d) or "–"}</td>' for b,d in ((base-4,i+2),(base-2,i+1),(base,i),(base+2,i-1),(base+4,i-2)))+'</tr>' for base,i in ((34,1),(34,2),(34,3),(34,4),(34,5),(36,3),(36,4),(38,4)))
     faqs=[("What is a bra sister size?","A sister size is a bra size with the same cup volume on a different band. 32D, 34C and 36B all hold the same cup volume."),
           ("When should I try a sister size?","Try one band smaller (and one cup larger) if the band rides up or feels loose. Try one band larger (and one cup smaller) if the band digs in but the cups fit."),
           ("Is 34C the same as 32D?","They have the same cup volume, but 32D has a tighter band. If 34C feels loose around your ribs, 32D is the size to try.")]
