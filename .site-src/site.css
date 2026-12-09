@@ -261,10 +261,8 @@ footer:not(.vv-foot){display:none}
 .vv-scan-frame{display:block;width:100%;height:min(82vh,980px);border:0;border-radius:18px;margin:8px 0 24px;background:#fff}
 /* ---- calculator language switcher ---- */
 .vv-lang{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin:-8px 0 12px}
-.vv-lang label{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--vv-muted,#6d5b64)}
-.vv-lang select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--vv-rose,#e7b6c6);border-radius:999px;background:#fff;color:var(--vv-wine,#7a2048);font-weight:600;cursor:pointer}
-.vv-lang select:focus-visible,.vv-lang-en:focus-visible{outline:2px solid var(--vv-wine,#7a2048);outline-offset:2px}
+.vv-lang-en:focus-visible{outline:2px solid var(--vv-wine,#7a2048);outline-offset:2px}
 .vv-lang-en{border:0;background:var(--vv-wine,#7a2048);color:#fff;font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}
 .vv-lang-en:hover{background:var(--vv-wine-dark,#5c1636)}
-.vv-lang-en[hidden]{display:none}
-.vv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vv-lang[hidden]{display:none}
+.vv-lang-en::before{content:"\1F310";margin-right:6px}

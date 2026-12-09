@@ -100,7 +100,13 @@ def img_tag(key, pre, cls="", eager=False, sizes="(max-width: 980px) 100vw, 960p
     return (f'<img{c} src="{pre}assets/img/{key}-800.webp" srcset="{pre}assets/img/{key}-800.webp 800w, {pre}assets/img/{key}.webp 1600w" '
             f'sizes="{sizes}" width="1600" height="900" alt="{a}" {load} decoding="async">')
 
-def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="website", image="home"):
+# Translated calculator pages (one per language) linked to each other and to the English homepage with hreflang
+LANG_PAGES = {"en":"index.html","es":"es/index.html","fr":"fr/index.html","de":"de/index.html","it":"it/index.html","pt":"pt/index.html","nl":"nl/index.html","pl":"pl/index.html","sv":"sv/index.html"}
+def hreflang(path):
+    if path not in LANG_PAGES.values(): return ''
+    return ''.join(f'<link rel="alternate" hreflang="{l}" href="{clean(p)}">' for l,p in LANG_PAGES.items()) + f'<link rel="alternate" hreflang="x-default" href="{clean("index.html")}">'
+
+def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="website", image="home", lang="en"):
     pre = '../'*path.count('/')
     url = clean(path)
     stem = path.split('/')[-1][:-5] if path.endswith('.html') else ''
@@ -126,7 +132,7 @@ def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="we
     if len(title)>60 and ' | ' in title: title = title.rsplit(' | ',1)[0]
     # SEO: visible breadcrumbs + BreadcrumbList schema on every page except the homepage
     schema = list(schema)
-    if path != 'index.html':
+    if path != 'index.html' and lang == 'en':
         bc = next((x for x in schema if x.get('@type')=='BreadcrumbList'), None)
         if not bc:
             items=[("Home","index.html")]
@@ -143,12 +149,12 @@ def page(path, title, desc, body, cur=None, schema=(), priority=0.6, og_type="we
         crumb_html = ''
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schema)
     doc = f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
+<html lang="{lang}"><head><meta charset="UTF-8">
 {GTM_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{hreflang(path)}
 <meta property="og:type" content="{og_type}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="{BRAND}">
 <meta property="og:image" content="{og_img}"><meta property="og:image:width" content="{1200 if image in IMG_FILE else 1600}"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="{e(IMG[image])}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og_img}">
@@ -206,7 +212,7 @@ def crumbs(items):
 def calc_widget(primary='US', heading='Find your size', sub='Measure without padding, or in a non-padded bra.', country=None):
     ht = f' data-t="titleC" data-arg="{country}"' if country else (' data-t="title"' if heading=='Find your size' else '')
     return f'''<div class="vv-pane vv-calc-pane" data-vv="calc" data-primary="{primary}">
-<div class="vv-lang"><label><span aria-hidden="true">&#127760;</span> <span class="vv-sr" data-t="lang">Language</span><select class="vv-lang-sel" aria-label="Language"></select></label><button type="button" class="vv-lang-en" hidden>English</button></div>
+<div class="vv-lang" hidden><button type="button" class="vv-lang-en">English</button></div>
 <h2{ht}>{heading}</h2><p class="vv-sub" data-t="sub">{sub}</p>
 <div class="vv-units" role="group" aria-label="Measurement unit"><button type="button" data-unit="in" aria-pressed="true" data-t="in">Inches</button><button type="button" data-unit="cm" aria-pressed="false" data-t="cm">Centimetres</button></div>
 <form novalidate>
