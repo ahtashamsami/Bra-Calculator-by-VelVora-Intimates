@@ -28,12 +28,108 @@
     return SYS.map(function (s) { return '<td>' + (label(s, band, d) || '–') + '</td>'; }).join('');
   }
   function headHTML() { return SYS.map(function (s) { return '<th>' + SHORT[s] + '</th>'; }).join(''); }
+  /* ---------- calculator languages (English default + European / Americas languages) ---------- */
+  var LANGS = [['en','English'],['es','Español'],['fr','Français'],['de','Deutsch'],['it','Italiano'],['pt','Português'],['nl','Nederlands'],['pl','Polski'],['sv','Svenska']];
+  var T = {
+    en: { lang:'Language', title:'Find your size', titleC:'Find your {c} bra size', sub:'Measure without padding, or in a non-padded bra.', 'in':'Inches', cm:'Centimetres',
+      under:'Underbust (band) measurement', underHint:'Snug around your ribcage, just below the bust.', bust:'Bust measurement', bustHint:'Loosely around the fullest part of your bust.',
+      eg:'e.g.', calc:'Calculate my size', sizeOf:'{s} size', bustW:'Bust', underW:'Underbust', sister:'Sister sizes to try:', or:'or',
+      e1:'Please enter both measurements.', e2:'The underbust measurement looks out of range. Please check it.', e3:'Your bust measurement should be larger than your underbust.',
+      e4:'Your size is outside our chart. Many specialist brands carry it, so check their own size guide.', inpk:'India / Pakistan',
+      note:'Shows your size in US, UK, EU, Australian and Indian/Pakistani sizing, plus sister sizes. Sizes vary between brands, so treat this as your starting point.' },
+    es: { lang:'Idioma', title:'Encuentra tu talla', titleC:'Encuentra tu talla de sujetador ({c})', sub:'Mídete sin relleno o con un sujetador sin relleno.', 'in':'Pulgadas', cm:'Centímetros',
+      under:'Contorno bajo el pecho (banda)', underHint:'Ajustado alrededor de las costillas, justo debajo del pecho.', bust:'Contorno de pecho', bustHint:'Sin apretar, por la parte más llena del pecho.',
+      eg:'p. ej.', calc:'Calcular mi talla', sizeOf:'Talla {s}', bustW:'Pecho', underW:'Bajo pecho', sister:'Tallas hermanas para probar:', or:'o',
+      e1:'Introduce ambas medidas.', e2:'La medida bajo el pecho parece fuera de rango. Revísala.', e3:'La medida del pecho debe ser mayor que la del contorno bajo el pecho.',
+      e4:'Tu talla está fuera de nuestra tabla. Muchas marcas especializadas la tienen; consulta su propia guía de tallas.', inpk:'India / Pakistán',
+      note:'Muestra tu talla en los sistemas de EE. UU., Reino Unido, UE, Australia e India/Pakistán, además de las tallas hermanas. Las tallas varían entre marcas, así que tómala como punto de partida.' },
+    fr: { lang:'Langue', title:'Trouvez votre taille', titleC:'Trouvez votre taille de soutien-gorge ({c})', sub:'Mesurez-vous sans rembourrage, ou avec un soutien-gorge non rembourré.', 'in':'Pouces', cm:'Centimètres',
+      under:'Tour de dessous de poitrine (bande)', underHint:'Bien ajusté autour des côtes, juste sous la poitrine.', bust:'Tour de poitrine', bustHint:'Sans serrer, à l’endroit le plus fort de la poitrine.',
+      eg:'ex.', calc:'Calculer ma taille', sizeOf:'Taille {s}', bustW:'Poitrine', underW:'Dessous de poitrine', sister:'Tailles sœurs à essayer :', or:'ou',
+      e1:'Veuillez saisir les deux mesures.', e2:'Le tour de dessous de poitrine semble hors limites. Vérifiez-le.', e3:'Le tour de poitrine doit être plus grand que le tour de dessous de poitrine.',
+      e4:'Votre taille dépasse notre tableau. De nombreuses marques spécialisées la proposent : consultez leur guide des tailles.', inpk:'Inde / Pakistan',
+      note:'Affiche votre taille en systèmes US, UK, UE, australien et indien/pakistanais, ainsi que les tailles sœurs. Les tailles varient selon les marques : c’est un point de départ.' },
+    de: { lang:'Sprache', title:'Finde deine Größe', titleC:'Finde deine BH-Größe ({c})', sub:'Ohne Polster messen oder in einem ungepolsterten BH.', 'in':'Zoll', cm:'Zentimeter',
+      under:'Unterbrustumfang (Unterband)', underHint:'Eng um den Brustkorb, direkt unter der Brust.', bust:'Brustumfang', bustHint:'Locker über die vollste Stelle der Brust.',
+      eg:'z. B.', calc:'Meine Größe berechnen', sizeOf:'Größe {s}', bustW:'Brust', underW:'Unterbrust', sister:'Schwestergrößen zum Probieren:', or:'oder',
+      e1:'Bitte beide Maße eingeben.', e2:'Der Unterbrustumfang scheint außerhalb des Bereichs zu liegen. Bitte prüfen.', e3:'Der Brustumfang sollte größer sein als der Unterbrustumfang.',
+      e4:'Deine Größe liegt außerhalb unserer Tabelle. Viele Spezialmarken führen sie, prüfe deren Größentabelle.', inpk:'Indien / Pakistan',
+      note:'Zeigt deine Größe in US-, UK-, EU-, australischen und indisch/pakistanischen Größen sowie Schwestergrößen. Größen variieren je nach Marke, also nimm sie als Ausgangspunkt.' },
+    it: { lang:'Lingua', title:'Trova la tua taglia', titleC:'Trova la tua taglia di reggiseno ({c})', sub:'Misurati senza imbottitura o con un reggiseno non imbottito.', 'in':'Pollici', cm:'Centimetri',
+      under:'Sottoseno (fascia)', underHint:'Aderente intorno alla cassa toracica, appena sotto il seno.', bust:'Circonferenza seno', bustHint:'Morbida, nel punto più pieno del seno.',
+      eg:'es.', calc:'Calcola la mia taglia', sizeOf:'Taglia {s}', bustW:'Seno', underW:'Sottoseno', sister:'Taglie sorelle da provare:', or:'o',
+      e1:'Inserisci entrambe le misure.', e2:'La misura del sottoseno sembra fuori intervallo. Controllala.', e3:'La circonferenza del seno deve essere maggiore del sottoseno.',
+      e4:'La tua taglia è fuori dalla nostra tabella. Molti marchi specializzati la offrono: controlla la loro guida alle taglie.', inpk:'India / Pakistan',
+      note:'Mostra la tua taglia nei sistemi USA, UK, UE, australiano e indiano/pakistano, più le taglie sorelle. Le taglie variano tra i marchi, quindi considerala un punto di partenza.' },
+    pt: { lang:'Idioma', title:'Descubra o seu tamanho', titleC:'Descubra o seu tamanho de sutiã ({c})', sub:'Meça sem enchimento ou com um sutiã sem bojo.', 'in':'Polegadas', cm:'Centímetros',
+      under:'Medida abaixo do busto (faixa)', underHint:'Justa em volta das costelas, logo abaixo do busto.', bust:'Medida do busto', bustHint:'Solta, na parte mais cheia do busto.',
+      eg:'ex.', calc:'Calcular o meu tamanho', sizeOf:'Tamanho {s}', bustW:'Busto', underW:'Abaixo do busto', sister:'Tamanhos irmãos para experimentar:', or:'ou',
+      e1:'Introduza as duas medidas.', e2:'A medida abaixo do busto parece fora do intervalo. Verifique-a.', e3:'A medida do busto deve ser maior do que a medida abaixo do busto.',
+      e4:'O seu tamanho está fora da nossa tabela. Muitas marcas especializadas têm-no; consulte o guia de tamanhos delas.', inpk:'Índia / Paquistão',
+      note:'Mostra o seu tamanho nos sistemas dos EUA, Reino Unido, UE, Austrália e Índia/Paquistão, além dos tamanhos irmãos. Os tamanhos variam entre marcas, por isso use-o como ponto de partida.' },
+    nl: { lang:'Taal', title:'Vind je maat', titleC:'Vind je BH-maat ({c})', sub:'Meet zonder vulling, of in een BH zonder vulling.', 'in':'Inch', cm:'Centimeter',
+      under:'Onderborstomvang (band)', underHint:'Strak om je ribbenkast, net onder de borst.', bust:'Borstomvang', bustHint:'Losjes om het volste deel van je borst.',
+      eg:'bijv.', calc:'Bereken mijn maat', sizeOf:'Maat {s}', bustW:'Borst', underW:'Onderborst', sister:'Zustermaten om te proberen:', or:'of',
+      e1:'Vul beide maten in.', e2:'De onderborstomvang lijkt buiten het bereik te liggen. Controleer deze.', e3:'Je borstomvang moet groter zijn dan je onderborstomvang.',
+      e4:'Je maat valt buiten onze tabel. Veel gespecialiseerde merken hebben hem; bekijk hun eigen maattabel.', inpk:'India / Pakistan',
+      note:'Toont je maat in Amerikaanse, Britse, Europese, Australische en Indiase/Pakistaanse maten, plus zustermaten. Maten verschillen per merk, dus zie dit als startpunt.' },
+    pl: { lang:'Język', title:'Znajdź swój rozmiar', titleC:'Znajdź swój rozmiar biustonosza ({c})', sub:'Mierz bez wkładek lub w biustonoszu bez usztywnienia.', 'in':'Cale', cm:'Centymetry',
+      under:'Obwód pod biustem (pas)', underHint:'Ciasno wokół klatki piersiowej, tuż pod biustem.', bust:'Obwód biustu', bustHint:'Luźno w najpełniejszym miejscu biustu.',
+      eg:'np.', calc:'Oblicz mój rozmiar', sizeOf:'Rozmiar {s}', bustW:'Biust', underW:'Pod biustem', sister:'Rozmiary siostrzane do przymierzenia:', or:'lub',
+      e1:'Wpisz oba pomiary.', e2:'Obwód pod biustem wydaje się poza zakresem. Sprawdź go.', e3:'Obwód biustu powinien być większy niż obwód pod biustem.',
+      e4:'Twój rozmiar wykracza poza naszą tabelę. Wiele specjalistycznych marek go oferuje, sprawdź ich tabelę rozmiarów.', inpk:'Indie / Pakistan',
+      note:'Pokazuje rozmiar w systemach USA, UK, UE, australijskim i indyjskim/pakistańskim oraz rozmiary siostrzane. Rozmiary różnią się między markami, więc traktuj wynik jako punkt wyjścia.' },
+    sv: { lang:'Språk', title:'Hitta din storlek', titleC:'Hitta din BH-storlek ({c})', sub:'Mät utan vaddering, eller i en ovadderad BH.', 'in':'Tum', cm:'Centimeter',
+      under:'Underbystmått (band)', underHint:'Tätt runt bröstkorgen, precis under bysten.', bust:'Bystmått', bustHint:'Löst runt den fylligaste delen av bysten.',
+      eg:'t.ex.', calc:'Beräkna min storlek', sizeOf:'Storlek {s}', bustW:'Byst', underW:'Underbyst', sister:'Systerstorlekar att prova:', or:'eller',
+      e1:'Ange båda måtten.', e2:'Underbystmåttet verkar ligga utanför intervallet. Kontrollera det.', e3:'Bystmåttet ska vara större än underbystmåttet.',
+      e4:'Din storlek ligger utanför vår tabell. Många specialmärken har den, så kolla deras storleksguide.', inpk:'Indien / Pakistan',
+      note:'Visar din storlek i amerikanska, brittiska, europeiska, australiska och indiska/pakistanska storlekar, plus systerstorlekar. Storlekar varierar mellan märken, så se det som en utgångspunkt.' }
+  };
+  var lang = 'en';
+  try {
+    var saved = localStorage.getItem('vv-lang');
+    if (saved && T[saved]) lang = saved;
+    else (navigator.languages || [navigator.language || 'en']).some(function (l) { var k = String(l).slice(0, 2).toLowerCase(); if (T[k]) { lang = k; return true; } });
+  } catch (e) {}
+  function t(k, a) { var s = (T[lang] && T[lang][k]) || T.en[k]; return a ? s.replace(/\{(\w)\}/g, function (_, n) { return a[n]; }) : s; }
+  function sysName(s) { return s === 'IN' ? t('inpk') : LABEL[s]; }
+  var LANG_HOOKS = [];
+  function setLang(l) {
+    lang = T[l] ? l : 'en';
+    try { localStorage.setItem('vv-lang', lang); } catch (e) {}
+    LANG_HOOKS.forEach(function (f) { f(); });
+  }
   function $(r, s) { return r.querySelector(s); }
 
   /* ---------- calculator ---------- */
   document.querySelectorAll('[data-vv="calc"]').forEach(function (root) {
     var unit = 'in', primary = root.getAttribute('data-primary') || 'US';
-    var under = $(root, '.vv-under'), bust = $(root, '.vv-bust'), err = $(root, '.vv-error'), res = $(root, '.vv-result');
+    var under = $(root, '.vv-under'), bust = $(root, '.vv-bust'), err = $(root, '.vv-error'), res = $(root, '.vv-result'), lastErr = '';
+    var sel = $(root, '.vv-lang-sel'), enBtn = $(root, '.vv-lang-en');
+    function ph() {
+      under.placeholder = t('eg') + ' ' + (unit === 'cm' ? '81' : '32');
+      bust.placeholder = t('eg') + ' ' + (unit === 'cm' ? '91' : '36');
+    }
+    function showErr(k) { lastErr = k; err.textContent = k ? t(k) : ''; }
+    function applyLang() {
+      root.setAttribute('lang', lang);
+      root.querySelectorAll('[data-t]').forEach(function (el) {
+        var k = el.getAttribute('data-t'), a = el.getAttribute('data-arg');
+        el.textContent = t(k, a ? { c: a } : null);
+      });
+      if (sel) sel.value = lang;
+      if (enBtn) enBtn.hidden = lang === 'en';
+      ph(); showErr(lastErr);
+      if (res.classList.contains('vv-show')) render();
+    }
+    if (sel) {
+      sel.innerHTML = LANGS.map(function (l) { return '<option value="' + l[0] + '" lang="' + l[0] + '">' + l[1] + '</option>'; }).join('');
+      sel.addEventListener('change', function () { setLang(sel.value); });
+    }
+    if (enBtn) enBtn.addEventListener('click', function () { setLang('en'); });
+    LANG_HOOKS.push(applyLang);
+    var m = null;
     root.querySelectorAll('.vv-units button').forEach(function (b) {
       b.addEventListener('click', function () {
         var next = b.getAttribute('data-unit'); if (next === unit) return;
@@ -44,29 +140,33 @@
         unit = next;
         root.querySelectorAll('.vv-units button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         root.querySelectorAll('.vv-unit').forEach(function (s) { s.textContent = unit; });
-        under.placeholder = unit === 'cm' ? 'e.g. 81' : 'e.g. 32';
-        bust.placeholder = unit === 'cm' ? 'e.g. 91' : 'e.g. 36';
+        ph();
       });
     });
     $(root, 'form').addEventListener('submit', function (e) {
-      e.preventDefault(); err.textContent = ''; res.classList.remove('vv-show');
+      e.preventDefault(); showErr(''); res.classList.remove('vv-show');
       var u = parseFloat(under.value), b = parseFloat(bust.value);
-      if (isNaN(u) || isNaN(b) || u <= 0 || b <= 0) { err.textContent = 'Please enter both measurements.'; return; }
+      if (isNaN(u) || isNaN(b) || u <= 0 || b <= 0) { showErr('e1'); return; }
       var uIn = unit === 'cm' ? u / 2.54 : u, bIn = unit === 'cm' ? b / 2.54 : b;
-      if (uIn < 22 || uIn > 52) { err.textContent = 'The underbust measurement looks out of range. Please check it.'; return; }
-      if (bIn <= uIn) { err.textContent = 'Your bust measurement should be larger than your underbust.'; return; }
-      var m = fromMeasure(uIn, bIn), main = label(primary, m.band, m.d);
-      if (!main) { err.textContent = 'Your size is outside our chart. Many specialist brands carry it, so check their own size guide.'; return; }
-      $(root, '.vv-size').textContent = main;
-      $(root, '.vv-size-sys').textContent = LABEL[primary] + ' size';
-      $(root, '.vv-bustline').textContent = 'Bust ' + (Math.round(bIn * 10) / 10) + ' in (' + Math.round(bIn * 2.54) + ' cm) · Underbust ' + (Math.round(uIn * 10) / 10) + ' in (' + Math.round(uIn * 2.54) + ' cm)';
-      $(root, '.vv-table thead tr').innerHTML = headHTML();
-      $(root, '.vv-table tbody tr').innerHTML = rowHTML(m.band, m.d);
-      var sis = sisters(m.band, m.d).filter(function (s) { return Math.abs(s.step) === 2; }).map(function (s) { return label(primary, s.band, s.d); });
-      $(root, '.vv-sister').textContent = sis.length ? 'Sister sizes to try: ' + sis.join(' or ') : '';
+      if (uIn < 22 || uIn > 52) { showErr('e2'); return; }
+      if (bIn <= uIn) { showErr('e3'); return; }
+      m = fromMeasure(uIn, bIn); m.uIn = uIn; m.bIn = bIn;
+      if (!label(primary, m.band, m.d)) { showErr('e4'); return; }
+      render();
       res.classList.add('vv-show');
       if (window.innerWidth < 860) res.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
+    function render() {
+      var uIn = m.uIn, bIn = m.bIn;
+      $(root, '.vv-size').textContent = label(primary, m.band, m.d);
+      $(root, '.vv-size-sys').textContent = t('sizeOf', { s: sysName(primary) });
+      $(root, '.vv-bustline').textContent = t('bustW') + ' ' + (Math.round(bIn * 10) / 10) + ' in (' + Math.round(bIn * 2.54) + ' cm) · ' + t('underW') + ' ' + (Math.round(uIn * 10) / 10) + ' in (' + Math.round(uIn * 2.54) + ' cm)';
+      $(root, '.vv-table thead tr').innerHTML = headHTML();
+      $(root, '.vv-table tbody tr').innerHTML = rowHTML(m.band, m.d);
+      var sis = sisters(m.band, m.d).filter(function (s) { return Math.abs(s.step) === 2; }).map(function (s) { return label(primary, s.band, s.d); });
+      $(root, '.vv-sister').textContent = sis.length ? t('sister') + ' ' + sis.join(' ' + t('or') + ' ') : '';
+    }
+    if (lang !== 'en' || sel) applyLang();
   });
 
   /* ---------- shared size picker (converter + sister) ---------- */

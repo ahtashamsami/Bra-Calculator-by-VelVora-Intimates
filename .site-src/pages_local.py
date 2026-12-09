@@ -102,7 +102,7 @@ GUIDES = [
 def build_local():
     for c in COUNTRY:
         faqs=c["faqs"]
-        body = hero(f'{c["name"]} bra sizes', c["h1"], c["lede"]) + two_col(calc_widget(c["sys"],f'Find your {c["name"]} bra size'), c["body"]) + faq_html(faqs) + related([("index.html","Bra size calculator"),("bra-size-converter.html","Bra size converter"),("bra-size-chart.html","Bra size chart"),("blog/how-to-measure-bra-size.html","How to measure bra size")])
+        body = hero(f'{c["name"]} bra sizes', c["h1"], c["lede"]) + two_col(calc_widget(c["sys"],f'Find your {c["name"]} bra size',country=c["name"]), c["body"]) + faq_html(faqs) + related([("index.html","Bra size calculator"),("bra-size-converter.html","Bra size converter"),("bra-size-chart.html","Bra size chart"),("blog/how-to-measure-bra-size.html","How to measure bra size")])
         desc = c["lede"][:155].rsplit(' ',1)[0]+'.' if len(c["lede"])>158 else c["lede"]
         page(c["slug"]+".html", c["title"]+" | VelVora Intimates", desc, body, None, [app_schema(c["slug"]+".html",c["h1"],desc),faq_schema(faqs)], 0.8)
     for g in GUIDES:

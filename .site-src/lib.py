@@ -203,17 +203,19 @@ def app_schema(path,name,desc):
 def crumbs(items):
     return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":clean(p)} for i,(n,p) in enumerate(items)]}
 
-def calc_widget(primary='US', heading='Find your size', sub='Measure without padding, or in a non-padded bra.'):
+def calc_widget(primary='US', heading='Find your size', sub='Measure without padding, or in a non-padded bra.', country=None):
+    ht = f' data-t="titleC" data-arg="{country}"' if country else (' data-t="title"' if heading=='Find your size' else '')
     return f'''<div class="vv-pane vv-calc-pane" data-vv="calc" data-primary="{primary}">
-<h2>{heading}</h2><p class="vv-sub">{sub}</p>
-<div class="vv-units" role="group" aria-label="Measurement unit"><button type="button" data-unit="in" aria-pressed="true">Inches</button><button type="button" data-unit="cm" aria-pressed="false">Centimetres</button></div>
+<div class="vv-lang"><label><span aria-hidden="true">&#127760;</span> <span class="vv-sr" data-t="lang">Language</span><select class="vv-lang-sel" aria-label="Language"></select></label><button type="button" class="vv-lang-en" hidden>English</button></div>
+<h2{ht}>{heading}</h2><p class="vv-sub" data-t="sub">{sub}</p>
+<div class="vv-units" role="group" aria-label="Measurement unit"><button type="button" data-unit="in" aria-pressed="true" data-t="in">Inches</button><button type="button" data-unit="cm" aria-pressed="false" data-t="cm">Centimetres</button></div>
 <form novalidate>
-<div class="vv-field"><label for="vv-under">Underbust (band) measurement</label><div class="vv-input"><input id="vv-under" class="vv-under" type="number" inputmode="decimal" step="0.1" min="0" placeholder="e.g. 32"><span class="vv-unit">in</span></div><small>Snug around your ribcage, just below the bust.</small></div>
-<div class="vv-field"><label for="vv-bust">Bust measurement</label><div class="vv-input"><input id="vv-bust" class="vv-bust" type="number" inputmode="decimal" step="0.1" min="0" placeholder="e.g. 36"><span class="vv-unit">in</span></div><small>Loosely around the fullest part of your bust.</small></div>
-<button type="submit" class="vv-btn">Calculate my size</button><p class="vv-error" role="alert"></p></form>
+<div class="vv-field"><label for="vv-under" data-t="under">Underbust (band) measurement</label><div class="vv-input"><input id="vv-under" class="vv-under" type="number" inputmode="decimal" step="0.1" min="0" placeholder="e.g. 32"><span class="vv-unit">in</span></div><small data-t="underHint">Snug around your ribcage, just below the bust.</small></div>
+<div class="vv-field"><label for="vv-bust" data-t="bust">Bust measurement</label><div class="vv-input"><input id="vv-bust" class="vv-bust" type="number" inputmode="decimal" step="0.1" min="0" placeholder="e.g. 36"><span class="vv-unit">in</span></div><small data-t="bustHint">Loosely around the fullest part of your bust.</small></div>
+<button type="submit" class="vv-btn" data-t="calc">Calculate my size</button><p class="vv-error" role="alert"></p></form>
 <div class="vv-result" aria-live="polite"><div class="vv-label vv-size-sys">Your bra size</div><div class="vv-size">34C</div><div class="vv-bust vv-bustline"></div>
 <table class="vv-table"><thead><tr></tr></thead><tbody><tr></tr></tbody></table><div class="vv-sister"></div></div>
-<p class="vv-note">Shows your size in US, UK, EU, Australian and Indian/Pakistani sizing, plus sister sizes. Sizes vary between brands, so treat this as your starting point.</p></div>'''
+<p class="vv-note" data-t="note">Shows your size in US, UK, EU, Australian and Indian/Pakistani sizing, plus sister sizes. Sizes vary between brands, so treat this as your starting point.</p></div>'''
 
 def picker_html(kind, title, sub):
     opts=''.join(f'<option value="{s}">{LABEL[s]}</option>' for s in SYS)
