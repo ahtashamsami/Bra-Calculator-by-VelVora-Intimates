@@ -59,7 +59,7 @@ GUIDES = [
 <h3>Choose the right support level</h3>
 <ul><li><b>Low impact:</b> yoga, walking, pilates.</li><li><b>Medium impact:</b> cycling, gym and strength training.</li><li><b>High impact:</b> running, HIIT, dance, jumping sports.</li></ul>
 <p>Fuller cups need more support: if you are a D cup or above, choose encapsulated (separate-cup) high impact styles for running.</p>""",
-  faqs=[("Should a sports bra be tighter than a regular bra?","A sports bra should feel firmer than an everyday bra but never restrict breathing. You should fit only one finger under the band."),("If I'm between sizes, should I size up or down?","For high impact sports, size down in the band for more support. For yoga and lounging, size up for comfort.")]),
+  faqs=[("What sports bra size am I?","Find your regular bra size first, then use the chart: 32A to 34B is usually S, 34B to 36C is M, and 36C to 38D is L. If you are between two sizes, size down in the band for running and high-impact sports."),("Should a sports bra be tighter than a regular bra?","A sports bra should feel firmer than an everyday bra but never restrict breathing. You should fit only one finger under the band."),("If I'm between sizes, should I size up or down?","For high impact sports, size down in the band for more support. For yoga and lounging, size up for comfort.")]),
  dict(slug="nursing-bra-size-calculator", title="Nursing Bra Size Calculator: Bra Size During & After Pregnancy",
   h1="Nursing Bra Size Calculator", lede="Your size changes during pregnancy and breastfeeding. Measure now to find your nursing or maternity bra size, and learn when to measure again.",
   body="""<h2 style="margin-top:0">When to measure</h2>
@@ -84,15 +84,19 @@ GUIDES = [
 <p>US cup sizes above DD vary between brands. UK brands specialising in fuller busts offer more consistent sizes up to J cup and beyond. Convert your size with the <a href="{P}bra-size-converter.html">bra size converter</a>.</p>""",
   faqs=[("What bra size counts as plus size?","There is no fixed rule, but plus size ranges usually start at a 38 or 40 band, often with D cups and up."),("Why do my straps dig in?","Straps dig in when the band is too loose and the straps carry the weight. Try a firmer band, or a style with wider padded straps.")]),
  dict(slug="bra-size-without-measuring-tape", title="Bra Size Calculator Without a Measuring Tape: 3 Easy Methods",
-  h1="How to Find Your Bra Size Without a Measuring Tape", lede="No tape at home? You can still measure accurately with a string or phone charger cable and a ruler, then use the calculator below.",
-  body="""<h2 style="margin-top:0">Method 1: String and ruler</h2>
+  h1="How to Know Your Bra Size Without Measuring", lede="No tape, or no time to measure? You can work out your bra and cup size from a bra you already own, a quick fit test, or a piece of string and a ruler.",
+  body="""<h2 style="margin-top:0">How to know your cup size without measuring at all</h2>
+<p>You can get close to your real size without any measuring, using a bra you already wear:</p>
+<ol><li><b>Start from your current bra label</b>, for example 34B.</li><li><b>Check the band.</b> If it rides up at the back, your band is too big: go down one band and up one cup (34B becomes 32C). If it digs in, go up one band and down one cup.</li><li><b>Check the cups.</b> Spilling over the top or sides means go up a cup. Gaps or wrinkles mean go down a cup.</li><li><b>Check the centre.</b> The middle part between the cups should lie flat on your chest. If it lifts away, the cups are too small.</li></ol>
+<p>Each change of one cup is about one inch (2.5 cm) of bust. This gives a good starting size, but it can be one size out. Confirm it with Method 1 below when you can.</p>
+<h2>Method 1: String and ruler</h2>
 <ol><li>Wrap a piece of string, ribbon or a charger cable snugly around your ribcage, just under the bust.</li><li>Pinch the point where it meets, then lay it flat along a ruler (or a sheet of A4 paper: the long side is 29.7 cm, or 11.7 inches).</li><li>Repeat loosely around the fullest part of your bust, and enter both numbers in the calculator.</li></ol>
 <h2>Method 2: Use a bra that fits well</h2>
 <p>If one bra fits you perfectly, look at its label. That size, and its <a href="{P}sister-size-calculator.html">sister sizes</a>, are your best starting point.</p>
 <h2>Method 3: Use a bra that almost fits</h2>
 <ul><li>Band rides up: go one band down and one cup up.</li><li>Cups gap: go one cup down.</li><li>You spill out of the cups: go one cup up.</li></ul>
 <p>An estimate without measuring is never as precise as a tape. Measure properly when you can.</p>""",
-  faqs=[("Can I measure my bra size with my phone?","Some apps try, but a piece of string and a ruler is more reliable. Phone camera estimates are often off by a size or more."),("Can I find my bra size without a bra on?","Yes, measuring without a bra works well. Keep the tape loose over the bust and stand straight; avoid padded bras, which add inches.")]),
+  faqs=[("How do I know my cup size without measuring?","Wear your best-fitting bra and check the cups. Spilling over means you need one cup bigger, gaps mean one cup smaller. If the band rides up, go one band down and one cup up to keep the same cup volume."),("Can I measure my bra size with my phone?","Some apps try, but a piece of string and a ruler is more reliable. Phone camera estimates are often off by a size or more."),("Can I find my bra size without a bra on?","Yes, measuring without a bra works well. Keep the tape loose over the bust and stand straight; avoid padded bras, which add inches.")]),
 ]
 
 def build_local():

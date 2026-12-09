@@ -80,11 +80,11 @@ def build_sizes():
 <h2>Similar measurements</h2><div class="vv-sizes">{nbl}</div>
 </div>{faq_html(faqs)}</main>'''
             desc=f"{u} underbust and {b} bust is a {us} bra size in the US" + (f" ({uk} in the UK)" if uk!=us else " and UK") + f", {size('EU',band,dd)} in EU and {size('AU',band,dd)} in Australia. See the calculation, sister sizes and fit tips."
-            page(slug(u,b), f"{u} Underbust {b} Bust Bra Size: {us} | Bra Size Calculator", desc, body, None,
+            page(slug(u,b), f"{u} Underbust {b} Bust = {us} Bra Size" + (f" (UK {uk})" if uk!=us else " (US & UK)") + f", EU {size('EU',band,dd)}", desc, body, None,
                  [faq_schema(faqs),crumbs([("Home","index.html"),("Bra size by measurements","sizes/index.html"),(f"{u} underbust {b} bust","" + slug(u,b))])], 0.5)
     groups=''
     for u in UNDERS:
         links=''.join(f'<a href="{{P}}{slug(u,u+d)}"><b>{size("US",u,d)}</b> · {u}" underbust, {u+d}" bust</a>' for d in DIFFS)
         groups+=f'<h2>{u} inch underbust ({round(u*2.54)} cm)</h2><div class="vv-sizes">{links}</div>'
     body = hero("Bra size by measurements","Bra Size by Underbust and Bust Measurements","Find your exact underbust and bust measurements below to see your bra size, how it is calculated, its sister sizes and international sizes.") + f'<div class="prose">{groups}<p>Measurements in between? Use the <a href="{{P}}index.html">bra size calculator</a>.</p></div>'
-    page("sizes/index.html","Bra Size by Underbust and Bust Measurements (Inches) | VelVora Intimates","Look up your bra size by underbust and bust measurements: 60 common combinations from 30 to 40 inch underbust, with US, UK, EU and AU sizes.",body,None,[{"@context":"https://schema.org","@type":"ItemList","name":"Bra size by underbust and bust measurements","itemListElement":[{"@type":"ListItem","position":i+1,"url":clean(slug(u,u+d)),"name":f"{u} underbust {u+d} bust: {size('US',u,d)}"} for i,(u,d) in enumerate((u,d) for u in UNDERS for d in DIFFS)]}],0.7)
+    page("sizes/index.html","Bra Size Chart by Underbust and Bust (Inches) | 60 Sizes","Look up your bra size by underbust and bust measurements: 60 common combinations from 30 to 40 inch underbust, with US, UK, EU and AU sizes.",body,None,[{"@context":"https://schema.org","@type":"ItemList","name":"Bra size by underbust and bust measurements","itemListElement":[{"@type":"ListItem","position":i+1,"url":clean(slug(u,u+d)),"name":f"{u} underbust {u+d} bust: {size('US',u,d)}"} for i,(u,d) in enumerate((u,d) for u in UNDERS for d in DIFFS)]}],0.7)

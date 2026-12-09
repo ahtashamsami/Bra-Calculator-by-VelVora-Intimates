@@ -246,7 +246,8 @@ TITLE = {
  "bra-size-calculator-pakistan.html": "Bra Size Calculator Pakistan: Find Your Size in Inches or CM",
  "bra-size-calculator-uk.html": "UK Bra Size Calculator: Find Your UK Size in Inches or CM",
  "nursing-bra-size-calculator.html": "Nursing Bra Size Calculator: During & After Pregnancy",
- "sports-bra-size-calculator.html": "Sports Bra Size Calculator: Find Your Size (S, M, L)",
+ "sports-bra-size-calculator.html": "What Sports Bra Size Am I? Sports Bra Size Calculator",
+ "bra-size-without-measuring-tape.html": "How to Know Your Bra Size Without Measuring (or a Tape)",
  "blog/bra-types-every-girl-should-know-2027.html": "Types of Bras: 14 Bra Styles Every Girl Should Know (2027)",
 }
 
@@ -254,6 +255,6 @@ TITLE = {
 DESC = {
  "bra-size-calculator-australia.html": "Get your Australian and New Zealand bra size (bands 8, 10, 12, 14 and up) from your measurements, with US, UK and EU equivalents and an AU size chart.",
  "bra-size-calculator-pakistan.html": "Find your correct bra size as sold in Pakistani shops and online stores: inch bands like 32, 34 and 36 with A to F cups, plus a size chart in inches and cm.",
- "bra-size-without-measuring-tape.html": "No tape at home? Measure your bra size accurately with a string or phone charger cable and a ruler or A4 paper, then get your size from the free calculator.",
- "sports-bra-size-calculator.html": "Calculate your bra size, then convert it to a sports bra size (XS, S, M, L, XL) and choose the right support level for running, gym, yoga and everyday wear.",
+ "bra-size-without-measuring-tape.html": "Know your bra and cup size without measuring: use a bra that fits, a 2-minute fit test, or a string and ruler. Then confirm it with the free calculator.",
+ "sports-bra-size-calculator.html": "What sports bra size am I? Turn your bra size into XS, S, M, L or XL with our chart (34B = S/M, 36C = M/L) and pick the right support for your sport.",
 }
